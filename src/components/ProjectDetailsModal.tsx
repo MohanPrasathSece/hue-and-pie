@@ -41,23 +41,25 @@ export function ProjectDetailsModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto p-0 border border-[#E3D9C6] rounded-[26px] bg-[#FFFDE8] text-[#2B2230] shadow-2xl">
         <div className="relative">
-          <div className="relative h-64 sm:h-80 w-full overflow-hidden rounded-t-[26px]">
+          {/* Clean image on top */}
+          <div className="relative h-64 sm:h-80 w-full overflow-hidden rounded-t-[26px] bg-[#F3ECDD]">
             <img src={project.image} alt={project.alt} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#2E1F2E]/80 via-black/20 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2 text-[#FFFDE8]">
-              <div>
-                <span className="px-3 py-1 rounded-full bg-[#FFFDE8]/20 backdrop-blur-md border border-[#FFFDE8]/30 text-[11px] font-medium tracking-wide uppercase">
-                  {project.category}
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-serif mt-2 font-normal">{project.name}</h3>
-              </div>
-              <span className="text-[#C9A97A] font-serif text-lg sm:text-xl">
-                Project {project.number}
-              </span>
-            </div>
           </div>
 
           <div className="p-6 sm:p-8 space-y-6">
+            {/* Project title and category cleanly below image */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#E3D9C6] pb-5">
+              <div>
+                <span className="px-3 py-1 rounded-full bg-[#664465]/10 text-[#664465] text-[11px] font-semibold tracking-wide uppercase">
+                  {project.category}
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-serif mt-2 font-medium text-[#2B2230]">{project.name}</h3>
+              </div>
+              <span className="text-[#C59B4E] font-serif text-lg sm:text-xl font-medium">
+                Project {project.number}
+              </span>
+            </div>
+
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B5F6B]">
               <span className="px-3 py-1 rounded-full bg-[#F3ECDD] text-[#664465] font-medium">
                 Scope: {project.scope}

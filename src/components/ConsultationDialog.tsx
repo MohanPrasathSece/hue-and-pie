@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -32,6 +32,18 @@ export function ConsultationDialog({
     timeline: "Within 1-3 Months",
     notes: "",
   });
+
+  useEffect(() => {
+    if (defaultService) {
+      setFormData((prev) => ({ ...prev, spaceType: defaultService }));
+    }
+  }, [defaultService]);
+
+  useEffect(() => {
+    if (defaultStyle) {
+      setFormData((prev) => ({ ...prev, preferredStyle: defaultStyle }));
+    }
+  }, [defaultStyle]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -173,14 +185,38 @@ export function ConsultationDialog({
                     onChange={(e) => setFormData({ ...formData, spaceType: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-[16px] border border-[#E3D9C6] bg-white text-sm text-[#2B2230] focus:outline-none focus:ring-2 focus:ring-[#664465]/40"
                   >
+                    {formData.spaceType &&
+                      ![
+                        "Wall Revamp & Architectural Paneling",
+                        "Living Room Feature Wall",
+                        "Master Bedroom Wall Paneling",
+                        "Foyer & Entrance Statement Wall",
+                        "Study & Office Acoustic Wall",
+                        "Mandir & Sacred Feature Wall",
+                        "Complete Home Interiors",
+                        "Modular Kitchens",
+                        "Wardrobes and Storage",
+                        "Turnkey Interior Solutions",
+                      ].includes(formData.spaceType) && (
+                        <option value={formData.spaceType}>{formData.spaceType}</option>
+                      )}
+                    <option value="Wall Revamp & Architectural Paneling">
+                      Wall Revamp &amp; Architectural Paneling
+                    </option>
+                    <option value="Living Room Feature Wall">Living Room Feature Wall</option>
+                    <option value="Master Bedroom Wall Paneling">Master Bedroom Wall Paneling</option>
+                    <option value="Foyer & Entrance Statement Wall">
+                      Foyer &amp; Entrance Statement Wall
+                    </option>
+                    <option value="Study & Office Acoustic Wall">
+                      Study &amp; Office Acoustic Wall
+                    </option>
+                    <option value="Mandir & Sacred Feature Wall">
+                      Mandir &amp; Sacred Feature Wall
+                    </option>
                     <option value="Complete Home Interiors">Complete Home Interiors</option>
                     <option value="Modular Kitchens">Modular Kitchens</option>
-                    <option value="Living Room Design">Living Room Design</option>
-                    <option value="Bedroom Interiors">Bedroom Interiors</option>
                     <option value="Wardrobes and Storage">Wardrobes and Storage</option>
-                    <option value="Commercial & Office Interiors">
-                      Commercial & Office Interiors
-                    </option>
                     <option value="Turnkey Interior Solutions">Turnkey Interior Solutions</option>
                   </select>
                 </div>

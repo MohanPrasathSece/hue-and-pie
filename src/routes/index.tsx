@@ -1,5 +1,5 @@
-﻿import { useState, useEffect } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { useState, useEffect } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowDown,
@@ -43,6 +43,7 @@ import {
 import { ConsultationDialog } from "@/components/ConsultationDialog";
 import { ProjectDetailsModal, type ProjectDetail } from "@/components/ProjectDetailsModal";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -463,211 +464,8 @@ function HomePage() {
 
   return (
     <main className="bg-[#FFFDE8] text-[#2B2230] min-h-screen selection:bg-[#664465] selection:text-[#FFFDE8] font-sans antialiased text-base">
-      {/* Unified Site Header - 100% White-Cream Text Guaranteed */}
-      <header
-        className={`site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolledPastHero ? "site-header-scrolled" : "site-header-transparent"
-          }`}
-        role="banner"
-      >
-        <div className="section-wrap flex items-center justify-between w-full">
-          {/* Brand Logo - Exact Typographic Title Case with Tagline */}
-          <a
-            className="wordmark group"
-            href="#home"
-            aria-label="Hue & Pie - home"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <span className="wordmark-name text-[#FFFDE8] tracking-tight block text-center">
-              Hue &amp; Pie
-            </span>
-            <span className="wordmark-tagline block text-center">Interiors, Your Way.</span>
-          </a>
-
-          {/* Right Header Action Buttons - Direct Phone, Price Calculator, and Free Quote */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Direct Phone Number as Button (Desktop/Tablet) */}
-            <a
-              href="tel:+919845012345"
-              className="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#FFFDE8]/40 bg-transparent text-[#FFFDE8] hover:bg-[#FFFDE8]/15 hover:border-[#FFFDE8]/70 transition-all text-xs lg:text-sm font-medium tracking-wide"
-            >
-              <Phone className="w-3.5 h-3.5" />
-              <span>+91 98450 12345</span>
-            </a>
-
-            {/* Mobile Call Icon Button */}
-            <a
-              href="tel:+919845012345"
-              className="md:hidden w-9 h-9 rounded-full border border-[#FFFDE8]/40 bg-transparent text-[#FFFDE8] flex items-center justify-center hover:bg-[#FFFDE8]/15 transition-colors"
-              aria-label="Call +91 98450 12345"
-            >
-              <Phone className="w-4 h-4" />
-            </a>
-
-            {/* The Practice Link */}
-            <a
-              href="/about"
-              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#FFFDE8]/40 bg-transparent text-[#FFFDE8] hover:bg-[#FFFDE8]/15 hover:border-[#FFFDE8]/70 transition-all text-xs lg:text-sm font-medium tracking-wide cursor-pointer"
-            >
-              <span>The Practice</span>
-            </a>
-
-            {/* Price Calculator Button */}
-            <a
-              href="#estimate"
-              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#FFFDE8]/40 bg-transparent text-[#FFFDE8] hover:bg-[#FFFDE8]/15 hover:border-[#FFFDE8]/70 transition-all text-xs lg:text-sm font-medium tracking-wide cursor-pointer"
-            >
-              <Calculator className="w-3.5 h-3.5" />
-              <span>Price Calculator</span>
-            </a>
-
-            {/* 1. Header Gold CTA Button */}
-            <button
-              type="button"
-              style={{ backgroundColor: "#C9A97A", color: "#FFFFFF" }}
-              className="btn-gold-cta px-3.5 sm:px-5 py-2 text-xs sm:text-sm whitespace-nowrap"
-              onClick={() => handleOpenConsultation()}
-            >
-              <span style={{ color: "#FFFFFF" }}>Get Free Quote</span>
-              <ArrowUpRight size={15} color="#FFFFFF" className="shrink-0" />
-            </button>
-
-            {/* Mobile Menu Toggle Button */}
-            <button
-              className="md:hidden w-9 h-9 rounded-full border border-[#FFFDE8]/40 bg-[#FFFDE8]/10 text-[#FFFDE8] flex items-center justify-center cursor-pointer hover:bg-[#FFFDE8]/20 transition-colors"
-              type="button"
-              aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-navigation"
-              onClick={() => setMobileMenuOpen((open) => !open)}
-            >
-              {mobileMenuOpen ? (
-                <X size={18} aria-hidden="true" className="text-[#FFFDE8]" />
-              ) : (
-                <Menu size={18} aria-hidden="true" className="text-[#FFFDE8]" />
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* Full Screen Mobile Navigation Menu */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              id="mobile-navigation"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Mobile Navigation"
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-              className="md:hidden fixed inset-0 z-[100] bg-[#664465] text-[#FFFDE8] flex flex-col justify-between overflow-y-auto px-6 py-6 shadow-2xl"
-              style={{ minHeight: "100svh" }}
-            >
-              {/* Header inside overlay: Logo on left, Close button on right */}
-              <div className="flex items-center justify-between pb-5 border-b border-[#FFFDE8]/15">
-                <a
-                  className="wordmark group"
-                  href="#home"
-                  aria-label="Hue & Pie - home"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <span className="wordmark-name text-[#FFFDE8] tracking-tight block text-left">
-                    Hue &amp; Pie
-                  </span>
-                  <span className="wordmark-tagline block text-left">Interiors, Your Way.</span>
-                </a>
-
-                {/* Prominent Close Icon Button */}
-                <button
-                  type="button"
-                  aria-label="Close navigation menu"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-11 h-11 rounded-full border border-[#FFFDE8]/30 bg-[#FFFDE8]/10 text-[#FFFDE8] hover:bg-[#FFFDE8]/20 flex items-center justify-center cursor-pointer transition-all active:scale-95 shadow-md"
-                >
-                  <X size={22} className="text-[#FFFDE8]" />
-                </button>
-              </div>
-
-              {/* Main Navigation Links */}
-              <div className="py-6 flex flex-col gap-4">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9A97A]">
-                  Navigation
-                </span>
-                <nav className="flex flex-col gap-3">
-                  {[
-                    { label: "Home", href: "#home" },
-                    { label: "The Practice (About)", href: "/about" },
-                    { label: "Recent Work", href: "#projects" },
-                    { label: "Spaces for Every Budget", href: "#pricing" },
-                    { label: "Why We're Different", href: "#benefits" },
-                    { label: "Price Calculator", href: "#estimate" },
-                    { label: "Client Stories", href: "#reviews" },
-                    { label: "FAQ", href: "#faq" },
-                  ].map((link, idx) => (
-                    <motion.a
-                      key={link.label}
-                      initial={{ opacity: 0, x: -16 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.22, delay: 0.04 + idx * 0.03 }}
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-serif text-2xl text-[#FFFDE8] hover:text-[#C9A97A] transition-colors flex items-center justify-between group py-1 border-b border-[#FFFDE8]/5"
-                    >
-                      <span>{link.label}</span>
-                      <ArrowUpRight size={18} className="text-[#C9A97A] opacity-60 group-hover:opacity-100 transition-opacity" />
-                    </motion.a>
-                  ))}
-                </nav>
-              </div>
-
-              {/* Footer CTA & Contact section */}
-              <div className="pt-5 border-t border-[#FFFDE8]/15 flex flex-col gap-3">
-                {/* Free Quote Button */}
-                <button
-                  type="button"
-                  style={{ backgroundColor: "#C9A97A", color: "#FFFFFF" }}
-                  className="btn-gold-cta w-full py-3.5 text-sm font-bold shadow-lg"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    handleOpenConsultation();
-                  }}
-                >
-                  <span style={{ color: "#FFFFFF" }}>Get Free Quote</span>
-                  <ArrowUpRight size={16} color="#FFFFFF" className="shrink-0" />
-                </button>
-
-                {/* Call & WhatsApp actions */}
-                <div className="grid grid-cols-2 gap-3">
-                  <a
-                    href="tel:+919845012345"
-                    className="flex items-center justify-center gap-2 py-3 px-3 rounded-full border border-[#FFFDE8]/25 bg-[#FFFDE8]/10 text-[#FFFDE8] text-xs font-medium hover:bg-[#FFFDE8]/20 transition-colors"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <Phone className="w-4 h-4 text-[#C9A97A]" />
-                    <span>Call Us</span>
-                  </a>
-
-                  <a
-                    href="https://wa.me/919845012345?text=Hi%20Hue%20%26%20Pie%20team%2C%20I%20would%20like%20to%20know%20more%20about%20your%20interior%20design%20services."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 py-3 px-3 rounded-full border border-[#25D366]/40 bg-[#25D366]/15 text-[#FFFDE8] text-xs font-medium hover:bg-[#25D366]/25 transition-colors"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <MessageSquare className="w-4 h-4 text-[#25D366]" />
-                    <span>WhatsApp</span>
-                  </a>
-                </div>
-
-                <div className="text-center pt-1 text-[11px] text-[#FFFDE8]/60">
-                  Bangalore &bull; Hyderabad &bull; Mumbai &bull; Pune
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
+      {/* Unified Site Header */}
+      <SiteHeader activePage="home" onOpenConsultation={handleOpenConsultation} />
 
       {/* =========================================================================
           SECTION 01 - HERO
@@ -736,7 +534,7 @@ function HomePage() {
                   <button
                     type="button"
                     onClick={() => handleOpenConsultation()}
-                    style={{ backgroundColor: "#C9A97A", color: "#FFFFFF" }}
+                   
                     className="btn-gold-cta px-6 sm:px-7 py-3 sm:py-3.5 text-sm font-bold shadow-lg hover:shadow-xl w-auto"
                   >
                     <span style={{ color: "#FFFFFF" }}>Get Free Quote</span>
@@ -847,7 +645,7 @@ function HomePage() {
                   {/* 3. Hero Form Submit Gold CTA Button */}
                   <button
                     type="submit"
-                    style={{ backgroundColor: "#C9A97A", color: "#FFFFFF" }}
+                   
                     className="btn-gold-cta w-full py-3.5 text-sm font-bold shadow-lg hover:shadow-xl"
                   >
                     <span style={{ color: "#FFFFFF" }}>Get Free Quote</span>
@@ -946,8 +744,8 @@ function HomePage() {
           </p>
         </motion.div>
 
-        {/* Exactly 2 cards per row on tablet and desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        {/* Mobile: Horizontal Side-Scrolling / Tablet & Desktop: 2 Cards per Row */}
+        <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 gap-5 px-1 -mx-1 md:grid md:grid-cols-2 md:gap-8 lg:gap-10 md:overflow-visible md:pb-0">
           {homeBudgets.map((item, idx) => (
             <motion.div
               key={item.config}
@@ -957,20 +755,24 @@ function HomePage() {
               transition={{ duration: 0.6, delay: idx * 0.15 }}
               whileHover={{ y: -6 }}
               onClick={() => handleOpenConsultation(item.config)}
-              className="rounded-[28px] overflow-hidden bg-[#FFFDE8] border border-[#E3D9C6] shadow-sm hover:shadow-2xl hover:border-[#664465] transition-all duration-300 group cursor-pointer"
+              className="shrink-0 w-[84vw] max-w-[360px] snap-center md:w-auto md:max-w-none rounded-[28px] overflow-hidden bg-[#FFFDE8] border border-[#E3D9C6] shadow-sm hover:shadow-2xl hover:border-[#664465] transition-all duration-300 group cursor-pointer flex flex-col"
             >
-              {/* Image with title overlay at bottom */}
-              <div className="relative h-80 sm:h-96 w-full overflow-hidden">
+              {/* Clean Image on top */}
+              <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[#F3ECDD]">
                 <img
                   src={item.image}
                   alt={item.config}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2B2230]/80 to-transparent pt-10 pb-5 px-6">
-                  <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#FFFDE8]">
-                    {item.config}
-                  </h3>
-                </div>
+              </div>
+              {/* Clean content below */}
+              <div className="p-6 bg-[#FFFDE8] flex items-center justify-between gap-4">
+                <h3 className="font-serif text-2xl font-medium text-[#2B2230] group-hover:text-[#664465] transition-colors">
+                  {item.config}
+                </h3>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#664465] group-hover:translate-x-1 transition-transform shrink-0">
+                  Explore <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
             </motion.div>
           ))}
@@ -995,7 +797,7 @@ function HomePage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 gap-5 px-1 -mx-1 md:grid md:grid-cols-3 md:gap-6 sm:gap-8 md:overflow-visible md:pb-0">
             {/* Card 1: Our Services */}
             <motion.div
               initial={{ opacity: 0, y: 25 }}
@@ -1003,7 +805,7 @@ function HomePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
               whileHover={{ y: -4 }}
-              className="p-7 sm:p-8 rounded-[26px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs"
+              className="shrink-0 w-[84vw] max-w-[340px] snap-center md:w-auto md:max-w-none p-7 sm:p-8 rounded-[26px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs"
             >
               <div className="w-12 h-12 rounded-2xl bg-[#664465]/10 text-[#664465] flex items-center justify-center mb-5">
                 <Layout className="w-6 h-6" />
@@ -1040,7 +842,7 @@ function HomePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
               whileHover={{ y: -4 }}
-              className="p-7 sm:p-8 rounded-[26px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs"
+              className="shrink-0 w-[84vw] max-w-[340px] snap-center md:w-auto md:max-w-none p-7 sm:p-8 rounded-[26px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs"
             >
               <div className="w-12 h-12 rounded-2xl bg-[#664465]/10 text-[#664465] flex items-center justify-center mb-5">
                 <Sparkles className="w-6 h-6" />
@@ -1077,7 +879,7 @@ function HomePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
               whileHover={{ y: -4 }}
-              className="p-7 sm:p-8 rounded-[26px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs"
+              className="shrink-0 w-[84vw] max-w-[340px] snap-center md:w-auto md:max-w-none p-7 sm:p-8 rounded-[26px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs"
             >
               <div className="w-12 h-12 rounded-2xl bg-[#664465]/10 text-[#664465] flex items-center justify-center mb-5">
                 <ShieldCheck className="w-6 h-6" />
@@ -1108,6 +910,133 @@ function HomePage() {
                 </li>
               </ul>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          FEATURED DIVISION - WALL REVAMP & ARCHITECTURAL PANELING
+          ========================================================================= */}
+      <section className="py-20 sm:py-28 bg-[#664465] text-[#FFFDE8] relative overflow-hidden" id="wall-revamp-feature">
+        <div className="section-wrap relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-14">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#C9A97A]/40 mb-3">
+                <Sparkles className="w-3.5 h-3.5 text-[#C9A97A]" />
+                <span className="text-xs uppercase tracking-[0.16em] font-bold text-[#C9A97A]">
+                  New Focused Division &bull; 1–3 Day Revamp
+                </span>
+              </div>
+              <h2
+                className="font-serif font-normal text-[#FFFDE8] leading-tight mb-4"
+                style={{ fontSize: "clamp(28px, 4.2vw, 52px)" }}
+              >
+                Signature Wall Revamps &amp; <br />
+                <em className="text-[#C9A97A] italic">Architectural Paneling.</em>
+              </h2>
+              <p className="text-[#FFFDE8]/85 text-base sm:text-lg font-light leading-relaxed max-w-xl">
+                You don't need a 6-month renovation to radically transform your home. Our dedicated
+                Wall Revamp division delivers bespoke living room TV walls, master bedroom headboards,
+                and entryway statements in <strong>1 to 3 days</strong> with zero dust and factory precision.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+              <Link
+                to="/wall-revamp"
+                className="btn-gold-cta px-7 py-3.5 text-sm font-bold shadow-lg hover:shadow-xl w-full sm:w-auto"
+              >
+                <span style={{ color: "#FFFFFF" }}>Explore Wall Revamp Studio</span>
+                <ArrowUpRight size={16} color="#FFFFFF" className="shrink-0" />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => handleOpenConsultation("Wall Revamp In-Home Assessment")}
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-white/50 bg-white/10 text-white font-semibold text-sm hover:bg-white/20 transition-all cursor-pointer shadow-sm w-full sm:w-auto"
+              >
+                <span>Book Free Wall Assessment</span>
+                <Phone className="w-4 h-4 text-[#C9A97A]" />
+              </button>
+            </div>
+          </div>
+
+          {/* 3 Featured Wall Revamp Concepts - Mobile Side-Scrolling & Desktop 3-Col Grid */}
+          <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 gap-4 px-1 -mx-1 md:grid md:grid-cols-3 md:gap-6 sm:gap-8 md:overflow-visible md:pb-0">
+            {[
+              {
+                slug: "cloud-wood",
+                name: "Cloud Wood Slatted Wall",
+                code: "HPC-001",
+                room: "Living Room",
+                price: "₹1,20,000",
+                img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=80&auto=format&fit=crop",
+                tagline: "Engineered teak slats with plum feature backdrop and integrated LED cove.",
+              },
+              {
+                slug: "gold-accent",
+                name: "Luminous Gold Foyer Wall",
+                code: "HPC-006",
+                room: "Entrance Foyer",
+                price: "₹1,45,000",
+                img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1600&q=80&auto=format&fit=crop",
+                tagline: "Luminous PVD gold-toned vertical panels paired with tactile stone plaster.",
+              },
+              {
+                slug: "taupe-arc",
+                name: "Taupe Minimalist Arc Wall",
+                code: "HPC-002",
+                room: "Master Bedroom",
+                price: "₹85,000",
+                img: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1200&q=80&auto=format&fit=crop",
+                tagline: "Sculpted taupe curves framing the headboard in zero-VOC microcement.",
+              },
+            ].map((concept) => (
+              <div
+                key={concept.code}
+                className="shrink-0 w-[82vw] max-w-[340px] snap-center md:w-auto md:max-w-none rounded-3xl overflow-hidden bg-white text-[#2B2230] border border-white/10 shadow-xl group hover:shadow-2xl transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <Link
+                    to="/wall-revamp/$slug"
+                    params={{ slug: concept.slug }}
+                    className="block relative h-64 sm:h-72 w-full overflow-hidden bg-[#F3ECDD]"
+                  >
+                    <img
+                      src={concept.img}
+                      alt={concept.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </Link>
+                  <div className="p-6">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <Link
+                        to="/wall-revamp/$slug"
+                        params={{ slug: concept.slug }}
+                        className="font-serif text-xl sm:text-2xl font-normal text-[#2B2230] hover:text-[#664465] transition-colors"
+                      >
+                        {concept.name}
+                      </Link>
+                      <span className="font-serif text-lg font-medium text-[#C9A97A]">{concept.price}</span>
+                    </div>
+                    <p className="text-xs text-[#6B5F6B] leading-relaxed mb-4">{concept.tagline}</p>
+                  </div>
+                </div>
+                <div className="px-6 pb-6 pt-3 border-t border-[#E3D9C6]/60 flex items-center justify-between">
+                  <span className="text-[11px] font-semibold text-[#664465] flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5 text-[#C9A97A]" /> 1–3 Day Install
+                  </span>
+                  <Link
+                    to="/wall-revamp/$slug"
+                    params={{ slug: concept.slug }}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#2B2230] hover:text-[#664465] transition-colors"
+                  >
+                    <span>View Wall Page</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -1145,7 +1074,8 @@ function HomePage() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+        {/* Mobile: Horizontal Side-Scrolling Carousel / Desktop: 2-Col Grid */}
+        <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 gap-5 px-1 -mx-1 md:grid md:grid-cols-2 md:gap-7 md:overflow-visible md:pb-0">
           {filteredProjects.map((proj, idx) => (
             <motion.div
               key={proj.id}
@@ -1155,17 +1085,28 @@ function HomePage() {
               transition={{ duration: 0.5, delay: idx * 0.15 }}
               whileHover={{ y: -4 }}
               onClick={() => handleOpenProjectDetails(proj)}
-              className="group cursor-pointer rounded-[26px] overflow-hidden border border-[#E3D9C6] shadow-xs hover:border-[#664465] hover:shadow-xl transition-all"
+              className="shrink-0 w-[84vw] max-w-[360px] snap-center md:w-auto md:max-w-none group cursor-pointer rounded-[26px] overflow-hidden bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs hover:border-[#664465] hover:shadow-xl transition-all flex flex-col"
             >
-              {/* Image with title overlay */}
-              <div className="relative h-72 sm:h-80 w-full overflow-hidden">
+              {/* Clean Image on top */}
+              <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[#F3ECDD]">
                 <img
                   src={proj.image}
                   alt={proj.alt}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2B2230]/80 to-transparent pt-10 pb-5 px-5">
-                  <span className="font-serif text-lg font-medium text-[#FFFDE8]">{proj.name}</span>
+              </div>
+              {/* Clean details below image */}
+              <div className="p-5 sm:p-6 bg-[#FFFDE8] flex items-center justify-between gap-3">
+                <div>
+                  <span className="text-[11px] font-semibold tracking-wider uppercase text-[#664465] block mb-1">
+                    {proj.category}
+                  </span>
+                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#2B2230] group-hover:text-[#664465] transition-colors">
+                    {proj.name}
+                  </h3>
+                </div>
+                <div className="w-9 h-9 rounded-full bg-[#F3ECDD] text-[#664465] flex items-center justify-center shrink-0 group-hover:bg-[#664465] group-hover:text-white transition-colors">
+                  <ArrowRight className="w-4 h-4" />
                 </div>
               </div>
             </motion.div>
@@ -1191,7 +1132,8 @@ function HomePage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {/* Mobile: Horizontal Side-Scrolling Carousel / Desktop: 3-Col Grid */}
+          <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 gap-5 px-1 -mx-1 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 sm:gap-8 sm:overflow-visible sm:pb-0">
             {interiorStyles.map((item, idx) => (
               <motion.div
                 key={item.name}
@@ -1201,17 +1143,23 @@ function HomePage() {
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 whileHover={{ y: -6 }}
                 onClick={() => handleOpenConsultation("", item.name)}
-                className="group cursor-pointer rounded-[24px] overflow-hidden border border-[#E3D9C6] shadow-xs hover:shadow-xl hover:border-[#664465] transition-all"
+                className="shrink-0 w-[80vw] max-w-[320px] snap-center sm:w-auto sm:max-w-none group cursor-pointer rounded-[24px] overflow-hidden bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs hover:shadow-xl hover:border-[#664465] transition-all flex flex-col"
               >
-                {/* Image with title overlay */}
-                <div className="relative h-64 sm:h-72 lg:h-80 w-full overflow-hidden">
+                {/* Clean Image on top */}
+                <div className="relative h-56 sm:h-64 lg:h-72 w-full overflow-hidden bg-[#F3ECDD]">
                   <img
                     src={item.image}
                     alt={item.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2B2230]/75 to-transparent pt-10 pb-5 px-5">
-                    <h3 className="font-serif text-xl font-medium text-[#FFFDE8]">{item.name}</h3>
+                </div>
+                {/* Clean title and action below image */}
+                <div className="p-5 bg-[#FFFDE8] flex items-center justify-between gap-3">
+                  <h3 className="font-serif text-xl font-medium text-[#2B2230] group-hover:text-[#664465] transition-colors">
+                    {item.name}
+                  </h3>
+                  <div className="w-8 h-8 rounded-full bg-[#F3ECDD] text-[#664465] flex items-center justify-center shrink-0 group-hover:bg-[#664465] group-hover:text-white transition-colors">
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </div>
               </motion.div>
@@ -1655,6 +1603,12 @@ function HomePage() {
               Quick Links
             </h4>
             <ul className="text-sm text-[#FFFDE8]/80 space-y-1.5">
+              <li>
+                <a href="/wall-revamp" className="hover:text-[#C9A97A] font-semibold text-[#C9A97A] transition-colors flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Wall Revamp &amp; Paneling Studio</span>
+                </a>
+              </li>
               <li>
                 <a href="/about" className="hover:text-[#C9A97A] font-semibold text-[#C9A97A] transition-colors">
                   The Practice (Corporate Profile)

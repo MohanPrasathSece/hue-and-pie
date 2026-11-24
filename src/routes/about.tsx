@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Menu, Phone, X, Check } from "lucide-react";
@@ -11,6 +11,7 @@ import materialsImage from "@/assets/hue-pie-materials.jpg";
 import scandinavianImage from "@/assets/hue-pie-scandinavian-warm.jpg";
 import wardrobeImage from "@/assets/hue-pie-wardrobe-suite.jpg";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { ConsultationDialog } from "@/components/ConsultationDialog";
 
 export const Route = createFileRoute("/about")({
@@ -41,40 +42,8 @@ function AboutPage() {
   return (
     <div className="bg-[#FFFDE8] text-[#2B2230] min-h-screen font-sans antialiased">
 
-      {/* ── Header ── */}
-      <header className={`site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "site-header-scrolled" : "site-header-transparent"}`}>
-        <div className="section-wrap flex items-center justify-between w-full">
-          <Link to="/" className="wordmark group" aria-label="Hue & Pie - home">
-            <span className="wordmark-name text-[#FFFDE8] tracking-tight block text-center">Hue &amp; Pie</span>
-            <span className="wordmark-tagline block text-center">Interiors, Your Way.</span>
-          </Link>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <a href="tel:+919845012345" className="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#FFFDE8]/40 bg-transparent text-[#FFFDE8] hover:bg-[#FFFDE8]/15 transition-all text-xs lg:text-sm font-medium">
-              <Phone className="w-3.5 h-3.5" /><span>+91 98450 12345</span>
-            </a>
-            <a href="tel:+919845012345" className="md:hidden w-9 h-9 rounded-full border border-[#FFFDE8]/40 bg-transparent text-[#FFFDE8] flex items-center justify-center" aria-label="Call">
-              <Phone className="w-4 h-4" />
-            </a>
-            <Link to="/" className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#FFFDE8]/40 bg-transparent text-[#FFFDE8] hover:bg-[#FFFDE8]/15 transition-all text-xs font-medium">Home</Link>
-            <button type="button" onClick={() => setConsultationOpen(true)} className="inline-flex items-center gap-1.5 px-3 sm:px-5 py-2 rounded-full bg-[#C9A97A] text-[#FFFDE8] hover:bg-[#B8935F] text-xs sm:text-sm font-bold transition-all shadow-md cursor-pointer whitespace-nowrap">
-              <span>Get Free Quote</span><ArrowUpRight size={14} className="text-[#FFFDE8]" />
-            </button>
-            <button className="md:hidden w-9 h-9 rounded-full border border-[#FFFDE8]/40 bg-[#FFFDE8]/10 text-[#FFFDE8] flex items-center justify-center cursor-pointer" type="button" onClick={() => setMobileMenuOpen(v => !v)}>
-              {mobileMenuOpen ? <X size={18} className="text-[#FFFDE8]" /> : <Menu size={18} className="text-[#FFFDE8]" />}
-            </button>
-          </div>
-        </div>
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="md:hidden absolute top-full left-0 right-0 bg-[#664465]/98 backdrop-blur-xl border-b border-[#C9A97A]/30 py-5 px-6 shadow-2xl flex flex-col gap-3">
-              <Link to="/" className="flex items-center justify-center py-2.5 px-4 rounded-xl border border-[#FFFDE8]/25 bg-[#FFFDE8]/10 text-[#FFFDE8] font-medium text-sm" onClick={() => setMobileMenuOpen(false)}>Back to Home</Link>
-              <button type="button" className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-[#C9A97A] text-[#FFFDE8] font-bold text-sm cursor-pointer" onClick={() => { setMobileMenuOpen(false); setConsultationOpen(true); }}>
-                <span>Get Free Quote</span><ArrowUpRight size={16} />
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
+      {/* Unified Site Header */}
+      <SiteHeader activePage="about" onOpenConsultation={() => setConsultationOpen(true)} />
 
       <main>
 
