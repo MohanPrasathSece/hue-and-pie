@@ -96,7 +96,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Thoughtful interiors, shaped around the way you live.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://hue-and-pie.vercel.app/og-image.png" },
+      { property: "og:image:secure_url", content: "https://hue-and-pie.vercel.app/og-image.png" },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://hue-and-pie.vercel.app/og-image.png" },
     ],
     links: [
       {
