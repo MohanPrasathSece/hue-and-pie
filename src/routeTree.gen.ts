@@ -11,9 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as WallRevampRouteImport } from './routes/wall-revamp'
-import { Route as WallRevampIndexRouteImport } from './routes/wall-revamp.index'
-import { Route as WallRevampSlugRouteImport } from './routes/wall-revamp.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -25,62 +22,31 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WallRevampRoute = WallRevampRouteImport.update({
-  id: '/wall-revamp',
-  path: '/wall-revamp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WallRevampIndexRoute = WallRevampIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => WallRevampRoute,
-} as any)
-const WallRevampSlugRoute = WallRevampSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => WallRevampRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/wall-revamp': typeof WallRevampRouteWithChildren
-  '/wall-revamp/$slug': typeof WallRevampSlugRoute
-  '/wall-revamp/': typeof WallRevampIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/wall-revamp/$slug': typeof WallRevampSlugRoute
-  '/wall-revamp': typeof WallRevampIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/wall-revamp': typeof WallRevampRouteWithChildren
-  '/wall-revamp/$slug': typeof WallRevampSlugRoute
-  '/wall-revamp/': typeof WallRevampIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    '/' | '/about' | '/wall-revamp' | '/wall-revamp/$slug' | '/wall-revamp/'
+  fullPaths: '/' | '/about'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/wall-revamp/$slug' | '/wall-revamp'
-  id:
-    | '__root__'
-    | '/'
-    | '/about'
-    | '/wall-revamp'
-    | '/wall-revamp/$slug'
-    | '/wall-revamp/'
+  to: '/' | '/about'
+  id: '__root__' | '/' | '/about'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  WallRevampRoute: typeof WallRevampRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -99,48 +65,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/wall-revamp': {
-      id: '/wall-revamp'
-      path: '/wall-revamp'
-      fullPath: '/wall-revamp'
-      preLoaderRoute: typeof WallRevampRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/wall-revamp/': {
-      id: '/wall-revamp/'
-      path: '/'
-      fullPath: '/wall-revamp/'
-      preLoaderRoute: typeof WallRevampIndexRouteImport
-      parentRoute: typeof WallRevampRoute
-    }
-    '/wall-revamp/$slug': {
-      id: '/wall-revamp/$slug'
-      path: '/$slug'
-      fullPath: '/wall-revamp/$slug'
-      preLoaderRoute: typeof WallRevampSlugRouteImport
-      parentRoute: typeof WallRevampRoute
-    }
   }
 }
-
-interface WallRevampRouteChildren {
-  WallRevampSlugRoute: typeof WallRevampSlugRoute
-  WallRevampIndexRoute: typeof WallRevampIndexRoute
-}
-
-const WallRevampRouteChildren: WallRevampRouteChildren = {
-  WallRevampSlugRoute: WallRevampSlugRoute,
-  WallRevampIndexRoute: WallRevampIndexRoute,
-}
-
-const WallRevampRouteWithChildren = WallRevampRoute._addFileChildren(
-  WallRevampRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  WallRevampRoute: WallRevampRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

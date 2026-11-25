@@ -5,7 +5,7 @@ import { Phone, ArrowUpRight, Menu, X, MessageSquare } from "lucide-react";
 
 interface SiteHeaderProps {
   onOpenConsultation?: (service?: string) => void;
-  activePage?: "home" | "wall-revamp" | "about";
+  activePage?: "home" | "about";
 }
 
 export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) {
@@ -17,9 +17,7 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
   const pathname = location?.pathname || "";
   const current =
     activePage ||
-    (pathname === "/wall-revamp"
-      ? "wall-revamp"
-      : pathname === "/about"
+    (pathname === "/about"
       ? "about"
       : "home");
 
@@ -103,20 +101,6 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
             >
               <span className="site-nav-text text-white" style={{ color: "#FFFFFF" }}>
                 Home
-              </span>
-            </Link>
-
-            <Link
-              to="/wall-revamp"
-              className={`site-nav-link text-sm tracking-wide transition-colors py-1 ${
-                current === "wall-revamp"
-                  ? "font-bold relative after:absolute after:bottom-[-4px] after:left-0 after:right-0 after:h-[2px] after:bg-white after:rounded-full"
-                  : "font-medium"
-              }`}
-              style={{ color: "#FFFFFF" }}
-            >
-              <span className="site-nav-text text-white" style={{ color: "#FFFFFF" }}>
-                Wall Revamp
               </span>
             </Link>
 
@@ -242,7 +226,6 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
               <nav className="flex flex-col gap-3">
                 {[
                   { label: "Home", href: "/" },
-                  { label: "Wall Revamp Studio", href: "/wall-revamp" },
                   { label: "Selected Works", href: "/#projects" },
                   { label: "The Practice", href: "/about" },
                   { label: "Price Calculator", href: "/#estimate" },

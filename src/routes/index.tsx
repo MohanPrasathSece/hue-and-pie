@@ -956,13 +956,14 @@ function HomePage() {
             </div>
 
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
-              <Link
-                to="/wall-revamp"
-                className="btn-gold-cta px-7 py-3.5 text-sm font-bold shadow-lg hover:shadow-xl w-full sm:w-auto"
+              <button
+                type="button"
+                onClick={() => handleOpenConsultation("Wall Revamp & Architectural Paneling")}
+                className="btn-gold-cta px-7 py-3.5 text-sm font-bold shadow-lg hover:shadow-xl w-full sm:w-auto inline-flex items-center justify-center gap-2"
               >
-                <span style={{ color: "#FFFFFF" }}>Explore Wall Revamp Studio</span>
+                <span style={{ color: "#FFFFFF" }}>Enquire for Wall Revamp</span>
                 <ArrowUpRight size={16} color="#FFFFFF" className="shrink-0" />
-              </Link>
+              </button>
 
               <button
                 type="button"
@@ -1011,26 +1012,25 @@ function HomePage() {
                 className="shrink-0 w-[82vw] max-w-[340px] snap-center md:w-auto md:max-w-none rounded-3xl overflow-hidden bg-white text-[#2B2230] border border-white/10 shadow-xl group hover:shadow-2xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <Link
-                    to="/wall-revamp/$slug"
-                    params={{ slug: concept.slug }}
-                    className="block relative h-64 sm:h-72 w-full overflow-hidden bg-[#F3ECDD]"
+                  <div
+                    onClick={() => handleOpenConsultation(`Wall Revamp Concept: ${concept.name}`)}
+                    className="block relative h-64 sm:h-72 w-full overflow-hidden bg-[#F3ECDD] cursor-pointer"
                   >
                     <img
                       src={concept.img}
                       alt={concept.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                  </Link>
+                  </div>
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-1.5">
-                      <Link
-                        to="/wall-revamp/$slug"
-                        params={{ slug: concept.slug }}
-                        className="font-serif text-xl sm:text-2xl font-normal text-[#2B2230] hover:text-[#664465] transition-colors"
+                      <button
+                        type="button"
+                        onClick={() => handleOpenConsultation(`Wall Revamp Concept: ${concept.name}`)}
+                        className="font-serif text-xl sm:text-2xl font-normal text-[#2B2230] hover:text-[#664465] transition-colors text-left"
                       >
                         {concept.name}
-                      </Link>
+                      </button>
                       <span className="font-serif text-lg font-medium text-[#C9A97A]">{concept.price}</span>
                     </div>
                     <p className="text-xs text-[#6B5F6B] leading-relaxed mb-4">{concept.tagline}</p>
@@ -1040,14 +1040,14 @@ function HomePage() {
                   <span className="text-[11px] font-semibold text-[#664465] flex items-center gap-1">
                     <Check className="w-3.5 h-3.5 text-[#C9A97A]" /> 1–3 Day Install
                   </span>
-                  <Link
-                    to="/wall-revamp/$slug"
-                    params={{ slug: concept.slug }}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#2B2230] hover:text-[#664465] transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => handleOpenConsultation(`Wall Revamp Concept: ${concept.name}`)}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#2B2230] hover:text-[#664465] transition-colors cursor-pointer"
                   >
-                    <span>View Wall Page</span>
+                    <span>Request Details</span>
                     <ArrowUpRight size={14} />
-                  </Link>
+                  </button>
                 </div>
               </div>
             ))}
@@ -1618,9 +1618,9 @@ function HomePage() {
             </h4>
             <ul className="text-sm text-[#FFFDE8]/80 space-y-1.5">
               <li>
-                <a href="/wall-revamp" className="hover:text-[#C9A97A] font-semibold text-[#C9A97A] transition-colors flex items-center gap-1.5">
+                <a href="#wall-revamp-feature" className="hover:text-[#C9A97A] font-semibold text-[#C9A97A] transition-colors flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Wall Revamp &amp; Paneling Studio</span>
+                  <span>Wall Revamp &amp; Paneling</span>
                 </a>
               </li>
               <li>
