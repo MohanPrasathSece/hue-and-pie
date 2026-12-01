@@ -137,12 +137,6 @@ export function ConsultationDialog({
                 introductory session.
               </p>
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <a
-                  href={mailtoLink}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#664465] text-[#FFFDE8] text-xs font-medium hover:bg-[#4F3150] transition-colors"
-                >
-                  <Send className="w-3.5 h-3.5" /> Open Email Client Backup
-                </a>
                 <button
                   type="button"
                   onClick={handleReset}
