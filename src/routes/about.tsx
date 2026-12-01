@@ -275,11 +275,11 @@ function AboutPage() {
                   <ArrowUpRight size={16} />
                 </button>
                 <a
-                  href="tel:+919845012345"
+                  href="tel:+918639191907"
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#FFFDE8]/30 text-[#FFFDE8] font-semibold text-xs hover:bg-[#FFFDE8]/10 transition-all"
                 >
                   <Phone size={15} />
-                  Call +91 98450 12345
+                  Call +91 86391 91907
                 </a>
               </div>
             </div>

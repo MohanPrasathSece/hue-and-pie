@@ -1571,11 +1571,11 @@ function HomePage() {
                 <ArrowUpRight size={16} />
               </button>
               <a
-                href="tel:+919845012345"
+                href="tel:+918639191907"
                 className="btn-outline-light w-full sm:w-auto text-sm py-3 px-6"
               >
                 <Phone size={15} />
-                <span>Call +91 98450 12345</span>
+                <span>Call +91 86391 91907</span>
               </a>
             </div>
           </motion.div>
@@ -1661,8 +1661,25 @@ function HomePage() {
               Direct Contact
             </h4>
             <p className="text-sm text-[#FFFDE8]/80 space-y-2">
-              <span className="block">Phone: +91 98450 12345</span>
-              <span className="block">Email: enquiry@hueandpie.com</span>
+              <span className="block">
+                Phone:{" "}
+                <a href="tel:+918639191907" className="hover:text-[#C9A97A] transition-colors">
+                  +91 86391 91907
+                </a>
+              </span>
+              <span className="block">
+                Email:{" "}
+                <a
+                  href="mailto:praveengorla150@gmail.com"
+                  className="hover:text-[#C9A97A] transition-colors break-all"
+                >
+                  praveengorla150@gmail.com
+                </a>
+              </span>
+              <span className="block leading-relaxed">
+                302N, Sai Sadan Apartments, Siddharth Nagar, SR Nagar, Hyderabad, Telangana 500038,
+                India
+              </span>
               <span className="block text-[#C9A97A]">Mon - Sun: 10:00 AM - 8:00 PM</span>
             </p>
           </div>
@@ -1696,7 +1713,7 @@ function HomePage() {
       <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col gap-2.5 sm:gap-3 items-end">
         {/* WhatsApp Button */}
         <a
-          href="https://wa.me/919845012345?text=Hi%20Hue%20%26%20Pie%2C%20I%20would%20like%20to%20know%20more%20about%20your%20interior%20design%20services"
+          href="https://wa.me/918639191907?text=Hi%20Hue%20%26%20Pie%2C%20I%20would%20like%20to%20know%20more%20about%20your%20interior%20design%20services"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
@@ -1716,13 +1733,13 @@ function HomePage() {
 
         {/* Call Button */}
         <a
-          href="tel:+919845012345"
-          aria-label="Call +91 98450 12345"
+          href="tel:+918639191907"
+          aria-label="Call +91 86391 91907"
           className="group relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#664465] text-[#FFFDE8] border border-[#C9A97A]/40 shadow-xl hover:bg-[#4F3150] hover:scale-105 active:scale-95 transition-all duration-300 ring-4 ring-[#664465]/20 hover:ring-[#664465]/40 cursor-pointer"
         >
           <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-[#C9A97A]" />
           <span className="absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-[#2B2230] text-[#FFFDE8] text-xs font-medium shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap hidden sm:inline-block">
-            Call +91 98450 12345
+            Call +91 86391 91907
           </span>
         </a>
 

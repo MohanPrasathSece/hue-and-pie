@@ -6,7 +6,10 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { CheckCircle2, Send, Sparkles, X } from "lucide-react";
+import { CheckCircle2, Loader2, Send, Sparkles, X } from "lucide-react";
+import { sendConsultationRequest } from "@/lib/contact";
+
+const CONTACT_EMAIL = "praveengorla150@gmail.com";
 
 interface ConsultationDialogProps {
   open: boolean;
@@ -22,6 +25,8 @@ export function ConsultationDialog({
   defaultStyle = "",
 }: ConsultationDialogProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -45,18 +50,49 @@ export function ConsultationDialog({
     }
   }, [defaultStyle]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.phone) return;
-    setSubmitted(true);
+    setSubmitting(true);
+    setError(null);
+    try {
+      const result = await sendConsultationRequest({ data: { ...formData } });
+
+      // Full SMTP details logged to the browser console for diagnostics.
+      console.log("\n=========== SMTP DELIVERY (browser console) ===========");
+      console.log("[SMTP] result:", result);
+      console.log("[SMTP] diagnostics:", result.diagnostics);
+      console.table(result.diagnostics);
+      console.log(
+        `=========== SMTP DELIVERY: ${result.ok ? "SUCCESS" : "FAILED"} ===========\n`,
+      );
+
+      if (result.ok) {
+        setSubmitted(true);
+      } else {
+        const detail = result.diagnostics.error;
+        if (detail) console.error("[SMTP] server error detail:", detail);
+        setError(
+          `We couldn't send your request right now (${detail?.message ?? "unknown error"}). Please try again, or email us directly at ${CONTACT_EMAIL}.`,
+        );
+      }
+    } catch (err) {
+      console.error("[SMTP] request threw before reaching the server:", err);
+      setError(
+        `We couldn't send your request right now. Please try again, or email us directly at ${CONTACT_EMAIL}.`,
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setError(null);
     onOpenChange(false);
   };
 
-  const mailtoLink = `mailto:enquiry@hueandpie.com?subject=Interior%20Design%20Consultation%20Request%20-%20${encodeURIComponent(
+  const mailtoLink = `mailto:${CONTACT_EMAIL}?subject=Interior%20Design%20Consultation%20Request%20-%20${encodeURIComponent(
     formData.name || "Client",
   )}&body=Name:%20${encodeURIComponent(formData.name)}%0D%0APhone:%20${encodeURIComponent(
     formData.phone,
@@ -274,13 +310,33 @@ export function ConsultationDialog({
                 />
               </div>
 
+              {error && (
+                <div className="rounded-[16px] border border-[#A9745B]/40 bg-[#A9745B]/10 px-4 py-3 text-xs text-[#8A4B33] leading-relaxed">
+                  {error}
+                  <a
+                    href={mailtoLink}
+                    className="ml-1 font-semibold underline underline-offset-2 hover:text-[#664465]"
+                  >
+                    Open email instead
+                  </a>
+                </div>
+              )}
+
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#E3D9C6]/80 pt-4">
                 <span className="text-[11px] text-[#6B5F6B]">
                   No spam. Your privacy and project brief are kept completely confidential.
                 </span>
-                <button type="submit" className="btn-primary w-full sm:w-auto text-xs py-3 px-8">
-                  <span>Submit Consultation Request</span>
-                  <Send className="w-3.5 h-3.5" />
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn-primary w-full sm:w-auto text-xs py-3 px-8 disabled:opacity-70 disabled:cursor-not-allowed"
+                >
+                  <span>{submitting ? "Sending..." : "Submit Consultation Request"}</span>
+                  {submitting ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Send className="w-3.5 h-3.5" />
+                  )}
                 </button>
               </div>
             </form>

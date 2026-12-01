@@ -46,8 +46,25 @@ export function SiteFooter() {
             Direct Contact
           </h4>
           <p className="text-sm text-[#FFFDE8]/80 space-y-2">
-            <span className="block">Phone: +91 98450 12345</span>
-            <span className="block">Email: enquiry@hueandpie.com</span>
+            <span className="block">
+              Phone:{" "}
+              <a href="tel:+918639191907" className="hover:text-[#C9A97A] transition-colors">
+                +91 86391 91907
+              </a>
+            </span>
+            <span className="block">
+              Email:{" "}
+              <a
+                href="mailto:praveengorla150@gmail.com"
+                className="hover:text-[#C9A97A] transition-colors break-all"
+              >
+                praveengorla150@gmail.com
+              </a>
+            </span>
+            <span className="block leading-relaxed">
+              302N, Sai Sadan Apartments, Siddharth Nagar, SR Nagar, Hyderabad, Telangana 500038,
+              India
+            </span>
             <span className="block text-[#C9A97A]">Mon - Sun: 10:00 AM - 8:00 PM</span>
           </p>
         </div>

@@ -143,13 +143,13 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
           <div className="flex items-center gap-2.5 sm:gap-4">
             {/* Phone link (Desktop) */}
             <a
-              href="tel:+919845012345"
+              href="tel:+918639191907"
               className="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 transition-all text-xs font-medium tracking-wide text-white"
               style={{ color: "#FFFFFF" }}
             >
               <Phone className="w-3.5 h-3.5 text-[#C59B4E]" />
               <span className="site-nav-text text-white" style={{ color: "#FFFFFF" }}>
-                +91 98450 12345
+                +91 86391 91907
               </span>
             </a>
 
@@ -264,7 +264,7 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
 
               <div className="grid grid-cols-2 gap-3">
                 <a
-                  href="tel:+919845012345"
+                  href="tel:+918639191907"
                   className="flex items-center justify-center gap-2 py-3 px-3 rounded-full border border-[#FFFDE8]/25 bg-[#FFFDE8]/10 text-[#FFFDE8] text-xs font-medium hover:bg-[#FFFDE8]/20 transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -273,7 +273,7 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
                 </a>
 
                 <a
-                  href="https://wa.me/919845012345?text=Hi%20Hue%20%26%20Pie%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services."
+                  href="https://wa.me/918639191907?text=Hi%20Hue%20%26%20Pie%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 py-3 px-3 rounded-full border border-[#25D366]/40 bg-[#25D366]/15 text-[#FFFDE8] text-xs font-medium hover:bg-[#25D366]/25 transition-colors"
