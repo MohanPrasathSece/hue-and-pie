@@ -281,42 +281,42 @@ const trustedPartners = [
   {
     name: "Hettich",
     category: "German Hardware & Drawer Systems",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Hettich_logo.svg/320px-Hettich_logo.svg.png",
+    logo: "https://icon.horse/icon/hettich.com",
   },
   {
     name: "Hafele",
     category: "Architectural Fittings & Hinges",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/H%C3%A4fele_logo.svg/320px-H%C3%A4fele_logo.svg.png",
+    logo: "https://icon.horse/icon/hafele.com",
   },
   {
     name: "Saint-Gobain",
     category: "High-Clarity Glass & Mirrors",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Saint-Gobain_logo.svg/320px-Saint-Gobain_logo.svg.png",
+    logo: "https://icon.horse/icon/saint-gobain.com",
   },
   {
     name: "Merino",
     category: "High-Pressure Premium Laminates",
-    logo: "https://www.merinogroup.com/images/merino-logo.png",
+    logo: "https://icon.horse/icon/merinogroup.com",
   },
   {
     name: "Blum",
     category: "Precision Motion & Lift Systems",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Julius_Blum_GmbH_logo.svg/320px-Julius_Blum_GmbH_logo.svg.png",
+    logo: "https://icon.horse/icon/blum.com",
   },
   {
     name: "Asian Paints",
     category: "Royale Luxury Low-VOC Finishes",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Asian_paints_logo.svg/320px-Asian_paints_logo.svg.png",
+    logo: "https://icon.horse/icon/asianpaints.com",
   },
   {
     name: "CenturyPly",
     category: "BWR Marine Grade Structural Ply",
-    logo: "https://upload.wikimedia.org/wikipedia/en/thumb/7/72/CenturyPly_Logo.svg/320px-CenturyPly_Logo.svg.png",
+    logo: "https://icon.horse/icon/centuryply.com",
   },
   {
     name: "Greenlam",
     category: "Antibacterial Designer Surfaces",
-    logo: "https://www.greenlam.com/images/logo.png",
+    logo: "https://icon.horse/icon/greenlam.com",
   },
 ];
 
@@ -1215,7 +1215,8 @@ function HomePage() {
               <img
                 src={partner.logo}
                 alt={partner.name}
-                className="h-8 w-auto max-w-[88px] object-contain mx-auto grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                loading="lazy"
+                className="h-9 w-auto max-w-[110px] object-contain mx-auto transition-all duration-300"
                 onError={(e) => {
                   (e.currentTarget as HTMLImageElement).style.display = "none";
                   const next = e.currentTarget.nextElementSibling as HTMLElement | null;
