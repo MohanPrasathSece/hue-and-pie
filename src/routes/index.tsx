@@ -1,29 +1,27 @@
 import { useState, useEffect } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowDown,
+  AlertCircle,
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
-  Award,
-  Building2,
-  Calculator,
   Check,
+  CheckCircle2,
   Compass,
-  Headphones,
+  ExternalLink,
   Home,
-  KeyRound,
   Layers,
   Layout,
-  Menu,
+  Loader2,
+  Mail,
+  MapPin,
   MessageSquare,
   Palette,
   Phone,
+  Send,
   ShieldCheck,
   Sparkles,
-  Wrench,
-  X,
 } from "lucide-react";
 
 import bedroomImage from "@/assets/hue-pie-bedroom.jpg";
@@ -33,6 +31,12 @@ import livingRoomImage from "@/assets/hue-pie-living-room.jpg";
 import materialsImage from "@/assets/hue-pie-materials.jpg";
 import scandinavianImage from "@/assets/hue-pie-scandinavian-warm.jpg";
 import wardrobeImage from "@/assets/hue-pie-wardrobe-suite.jpg";
+import wallHeroImage from "@/assets/wall-hero.jpg";
+import wallEntryImage from "@/assets/wall-entry.jpg";
+import conceptCeilingImage from "@/assets/concept-ceiling.jpg";
+import conceptFlooringImage from "@/assets/concept-flooring.jpg";
+import conceptMirrorImage from "@/assets/concept-mirror.jpg";
+import furnishingsSofaImage from "@/assets/furnishings-sofa.jpg";
 
 import {
   Accordion,
@@ -41,24 +45,27 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ConsultationDialog } from "@/components/ConsultationDialog";
-import { ProjectDetailsModal, type ProjectDetail } from "@/components/ProjectDetailsModal";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { HUE_PIE_CONTACT } from "@/lib/contact-config";
+import { ECOSYSTEM_URLS } from "@/lib/ecosystem-config";
+import { submitEnquiryServerFn } from "@/lib/enquiry-server";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Hue & Pie | Beautiful Homes, Designed for You" },
+      { title: "Hue & Pie | Interior Design & Home-Improvement Ecosystem" },
       {
         name: "description",
         content:
-          "End-to-end home interiors tailored to your lifestyle and budget. 45-day move-in guarantee, 10-year warranty, and factory precision.",
+          "Hue & Pie delivers coordinated interior design and home-improvement solutions across Wall Design, Ceiling Design, Flooring Solutions, Mirror Design, and Furnishings & Textures.",
       },
-      { property: "og:title", content: "Hue & Pie | Interiors, Your Way" },
+      { property: "og:title", content: "Hue & Pie | Interiors, Your Way." },
       {
         property: "og:description",
         content:
-          "End-to-end home interiors tailored to your lifestyle and budget. 45-day move-in guarantee, 10-year warranty, and factory precision.",
+          "Explore Wall Design, Ceiling Design, Flooring Solutions, Mirror Design, and Furnishings & Textures from Hue & Pie.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://hue-and-pie.vercel.app/" },
@@ -67,13 +74,13 @@ export const Route = createFileRoute("/")({
       { property: "og:image:type", content: "image/png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Hue & Pie | Interiors, Your Way" },
+      { property: "og:image:alt", content: "Hue & Pie | Interiors, Your Way." },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Hue & Pie | Interiors, Your Way" },
+      { name: "twitter:title", content: "Hue & Pie | Interiors, Your Way." },
       {
         name: "twitter:description",
         content:
-          "End-to-end home interiors tailored to your lifestyle and budget. 45-day move-in guarantee, 10-year warranty, and factory precision.",
+          "Coordinated interior and home-improvement solutions across walls, ceilings, flooring, mirrors, and curated furnishings.",
       },
       { name: "twitter:image", content: "https://hue-and-pie.vercel.app/og-image.png" },
     ],
@@ -81,165 +88,236 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-// Streamlined for laptop and desktop so links never wrap
-const desktopNavLinks = [
-  { label: "Why Us", href: "#why-us" },
-  { label: "Budgets", href: "#budgets" },
-  { label: "Offerings", href: "#offerings" },
-  { label: "Projects", href: "#projects" },
-  { label: "Styles", href: "#styles" },
-  { label: "Process", href: "#process" },
-  { label: "Reviews", href: "#reviews" },
+const SERVICE_VERTICAL_OPTIONS = [
+  "Wall Design",
+  "Ceiling Design",
+  "Flooring Solutions",
+  "Mirror Design",
+  "Furnishings & Textures",
 ];
 
-// Full links for mobile drawer
-const allNavLinks = [
-  { label: "Why Choose Us", href: "#why-us" },
-  { label: "Homes by Budget", href: "#budgets" },
-  { label: "Our Offerings", href: "#offerings" },
-  { label: "Recent Projects", href: "#projects" },
-  { label: "Interior Styles", href: "#styles" },
-  { label: "Material Partners", href: "#partners" },
-  { label: "Get Free Estimate", href: "#estimate" },
-  { label: "Our Process", href: "#process" },
-  { label: "Customer Reviews", href: "#reviews" },
-  { label: "FAQs", href: "#faq" },
-];
-
-const featuredProjects: ProjectDetail[] = [
+const conceptVerticalCards = [
   {
-    id: "clay-linen",
-    number: "01",
-    name: "The Clay & Linen Residence",
-    category: "Living & Entertaining",
-    scope: "Complete Living, Dining, Bar Cabinetry & Acoustic Ceilings",
-    locationNote: "Indiranagar, Bangalore • 1,850 Sq.Ft Apartment",
-    description:
-      "A serene, tactile living pavilion shaped around morning light, natural linen textures, fluted wall accents, and warm walnut joinery.",
-    designStory:
-      "Crafted for an active family who host frequently, this space features continuous fluted paneling that conceals storage and wiring while establishing an acoustic, gallery-grade atmosphere.",
-    spatialFeatures: [
-      "Concealed acoustic wall panels in natural walnut",
-      "Curved low-credenza with integrated warm ambient LED channels",
-      "Bespoke travertine dry-bar with brass handle detailing",
-      "Seamless flush-to-wall utility access doors",
-    ],
-    materialsUsed: [
-      "Century BWR Marine Grade Plywood (IS:710)",
-      "Natural American Walnut Fluted Veneer",
-      "Häfele Soft-Close Blum Hinges & Concealed Slides",
-      "Brushed Champagne Brass Trim Elements",
-    ],
-    image: livingRoomImage,
-    alt: "The Clay & Linen Residence living room",
+    id: "wall-design",
+    title: "Wall Design",
+    buttonLabel: "Explore Wall Design",
+    href: ECOSYSTEM_URLS.wallConcepts,
+    image: wallHeroImage,
+    alt: "Hue & Pie Wall Design architectural wall finishes",
   },
   {
-    id: "nordic-walnut",
-    number: "02",
-    name: "The Nordic Walnut Suite",
-    category: "Master Bedrooms",
-    scope: "Master Suite, Upholstered Headboard, Dresser & Study Nook",
-    locationNote: "Jubilee Hills, Hyderabad • 420 Sq.Ft Suite",
-    description:
-      "A calm sanctuary defined by low-profile platform bedding, integrated brass wall sconces, fluted oak wardrobes, and tactile woven finishes.",
-    designStory:
-      "Designed to feel like a high-end boutique resort, the bedroom balances soft ambient cove lighting with functional, dust-free floor-to-ceiling wardrobe joinery.",
-    spatialFeatures: [
-      "Floor-to-ceiling wardrobe with sensor-activated interior lighting",
-      "Floating nightstands with integrated wireless charging bays",
-      "Acoustically padded woven linen feature headboard",
-      "Concealed vanity dresser with anti-fog lighted mirror",
-    ],
-    materialsUsed: [
-      "Marine Grade BWR Plywood with Zero-Formaldehyde Emissions",
-      "Matte Charcoal & Warm Oak Synchronized Laminates",
-      "Hettich Sensys Soft-Close Concealed Hardware",
-      "Natural Linen and Bouclé Textured Wall Finish",
-    ],
+    id: "ceiling-design",
+    title: "Ceiling Design",
+    buttonLabel: "Explore Ceiling Design",
+    href: ECOSYSTEM_URLS.ceilingConcepts,
+    image: conceptCeilingImage,
+    alt: "Hue & Pie Ceiling Design cove and architectural lighting",
+  },
+  {
+    id: "flooring-solutions",
+    title: "Flooring Solutions",
+    buttonLabel: "Explore Flooring",
+    href: ECOSYSTEM_URLS.flooringConcepts,
+    image: conceptFlooringImage,
+    alt: "Hue & Pie Flooring Solutions wood-look and stone surface finishes",
+  },
+  {
+    id: "mirror-design",
+    title: "Mirror Design",
+    buttonLabel: "Explore Mirrors",
+    href: ECOSYSTEM_URLS.mirrorConcepts,
+    image: conceptMirrorImage,
+    alt: "Hue & Pie Mirror Design decorative and full-length mirrors",
+  },
+];
+
+const furnishingsCategories = [
+  {
+    name: "Curtains",
     image: bedroomImage,
-    alt: "The Nordic Walnut Suite master bedroom",
+    alt: "Layered floor-to-ceiling sheer and drape curtains (illustrative interior visual)",
+    note: "Tailored sheer and blackout drapery paired to room palettes.",
   },
   {
-    id: "muted-sage",
-    number: "03",
-    name: "The Muted Sage Modular Kitchen",
-    category: "Modular Kitchens",
-    scope: "Island Kitchen, Quartz Counters, Pantry Pull-Outs & Breakfast Bar",
-    locationNote: "Whitefield, Bangalore • 160 Sq.Ft Kitchen",
-    description:
-      "An ergonomic culinary workspace balancing matte sage-toned cabinetry, fluted glass upper units, durable quartz counters, and German hardware.",
-    designStory:
-      "Built for passionate home chefs, this modular kitchen follows the golden work triangle strictly while concealing dishwashers and waste disposal systems behind seamless fronts.",
-    spatialFeatures: [
-      "Tandem drawer organizers with 50kg load capacity each",
-      "Corner carousel pull-out eliminating blind dead zones",
-      "Under-cabinet high-CRI task lighting with touch sensor",
-      "Integrated tall pantry unit with tiered wire baskets",
-    ],
-    materialsUsed: [
-      "100% Calibrated BWR Marine Ply with Edge Seal Tech",
-      "Matte Anti-Fingerprint Acrylic Shutters",
-      "Blum Legrabox Soft-Close Drawer Systems",
-      "Composite Quartz Countertop with Seamless Drain Grooves",
-    ],
+    name: "Window Blinds",
+    image: scandinavianImage,
+    alt: "Sunlit tailored window treatment and blinds styling (illustrative interior visual)",
+    note: "Roman, roller, and light-filtering blind options for balanced daylight.",
+  },
+  {
+    name: "Sofa Covers",
+    image: furnishingsSofaImage,
+    alt: "Custom fitted textured upholstery sofa covers with muted plum cushions",
+    note: "Fitted textured upholstery covers in linen, cotton, and woven blends.",
+  },
+  {
+    name: "Wallpapers",
+    image: wallEntryImage,
+    alt: "Vendor-supplied textured architectural wallpaper finish (illustrative interior visual)",
+    note: "Curated vendor-supplied wallpaper collections selected and installed for your walls.",
+    vendorNote: "Vendor-supplied collection",
+  },
+  {
+    name: "Fabrics, Textures & Finishes",
+    image: materialsImage,
+    alt: "Curated upholstery fabrics, wood tones, and material finishes palette",
+    note: "Coordinated soft fabrics, tactile weaves, and surface finishes.",
+  },
+];
+
+const inspirationShowcase = [
+  {
+    id: "wall-living",
+    vertical: "Wall Design",
+    title: "Living Space Wall Styling",
+    description: "Warm walnut accents, balanced proportions, and subtle ambient illumination.",
+    image: livingRoomImage,
+    alt: "Hue & Pie living room architectural wall inspiration",
+    ctaLabel: "Explore Wall Design",
+    href: ECOSYSTEM_URLS.wallConcepts,
+  },
+  {
+    id: "ceiling-living",
+    vertical: "Ceiling Design",
+    title: "Layered Cove & Ceiling Lighting",
+    description: "Concealed perimeter light channels framing open living and dining spaces.",
+    image: conceptCeilingImage,
+    alt: "Hue & Pie ceiling design and warm indirect lighting inspiration",
+    ctaLabel: "Explore Ceiling Design",
+    href: ECOSYSTEM_URLS.ceilingConcepts,
+  },
+  {
+    id: "flooring-warm",
+    vertical: "Flooring Solutions",
+    title: "Seamless Wood-Look & Neutral Floors",
+    description: "Warm underfoot textures anchored to sunlit seating and dining zones.",
+    image: conceptFlooringImage,
+    alt: "Hue & Pie warm oak flooring inspiration",
+    ctaLabel: "Explore Flooring",
+    href: ECOSYSTEM_URLS.flooringConcepts,
+  },
+  {
+    id: "mirror-wardrobe",
+    vertical: "Mirror Design",
+    title: "Dressing Suite & Arched Mirrors",
+    description: "Full-length mirror compositions enhancing depth, light, and dressing spaces.",
+    image: conceptMirrorImage,
+    alt: "Hue & Pie full-length mirror installation inspiration",
+    ctaLabel: "Explore Mirrors",
+    href: ECOSYSTEM_URLS.mirrorConcepts,
+  },
+  {
+    id: "kitchen-joinery",
+    vertical: "Complete Interiors",
+    title: "Modular Kitchen & Dining Continuity",
+    description: "Matte cabinetry surfaces paired with quartz counters and warm daylighting.",
     image: kitchenImage,
-    alt: "The Muted Sage modular kitchen",
+    alt: "Hue & Pie modular kitchen design inspiration",
+    ctaLabel: "Request Kitchen Consultation",
+    serviceTrigger: "Complete Home Interiors",
   },
   {
-    id: "japandi-wardrobe",
-    number: "04",
-    name: "The Minimalist Japandi Wardrobe Suite",
-    category: "Wardrobes & Storage",
-    scope: "Walk-in Wardrobe, Accessory Island & Full-Length Vanity",
-    locationNote: "Bandra, Mumbai • 210 Sq.Ft Dressing Area",
-    description:
-      "Architectural wardrobe architecture uniting fluted bronze glass, warm ash joinery, bespoke drawer inserts, and motion-activated illumination.",
-    designStory:
-      "Every partition was customized for client attire, jewelry collections, and luggage storage, ensuring clean sightlines and zero clutter throughout the suite.",
-    spatialFeatures: [
-      "Tinted glass sliding shutters with ultra-slim aluminum profiles",
-      "Velvet-lined jewelry and watch storage trays",
-      "Dedicated long-hanging coats and sari organizers",
-      "Soft pneumatic closing dampers on every door and drawer",
-    ],
-    materialsUsed: [
-      "BWR Marine Grade Core Ply with Melamine Backing",
-      "Anodized Champagne Bronze Aluminum Profiles",
-      "Toughened 4mm Ultra-Clear Glass with Bronze Tint",
-      "Häfele Wardrobe Motion Lift Systems",
-    ],
+    id: "wardrobe-storage",
+    vertical: "Complete Interiors",
+    title: "Wardrobes & Dressing Architecture",
+    description: "Floor-to-ceiling tinted glass and warm wood finishes tailored to room layouts.",
     image: wardrobeImage,
-    alt: "Minimalist Japandi wardrobe suite",
+    alt: "Hue & Pie wardrobe suite design inspiration",
+    ctaLabel: "Request Storage Consultation",
+    serviceTrigger: "Wardrobes & Storage",
+  },
+];
+
+const howItWorksSteps = [
+  {
+    number: "01",
+    title: "Explore Services",
+    desc: "Browse Wall, Ceiling, Flooring, Mirror, and Furnishings & Textures services.",
+  },
+  {
+    number: "02",
+    title: "Discover Designs",
+    desc: "View curated design inspirations and surface directions across rooms.",
+  },
+  {
+    number: "03",
+    title: "Select Favourites",
+    desc: "Choose one or multiple designs that match your home and aesthetic.",
+  },
+  {
+    number: "04",
+    title: "Submit an Enquiry",
+    desc: "Share your contact details, location, and project requirements online.",
+  },
+  {
+    number: "05",
+    title: "Connect With Our Team",
+    desc: "Our consultation team reviews your brief and contacts you directly.",
+  },
+  {
+    number: "06",
+    title: "Arrange a Site Visit",
+    desc: "Meet at your location to assess measurements, lighting, and material options.",
+  },
+  {
+    number: "07",
+    title: "Receive a Quotation",
+    desc: "Get a clear quotation prepared specifically around your project requirements.",
+  },
+];
+
+const whyChoosePillars = [
+  {
+    icon: Layout,
+    title: "Multiple Design Disciplines Under One Brand",
+    desc: "Explore specialised wall, ceiling, flooring, mirror, and furnishings services together instead of coordinating unrelated vendors.",
+  },
+  {
+    icon: Compass,
+    title: "Personalised Design Assistance",
+    desc: "Designs and finishes are guided around your room proportions, natural light, and daily routines.",
+  },
+  {
+    icon: Sparkles,
+    title: "Professional Project Consultation",
+    desc: "Discuss practical surface combinations, installation sequencing, and aesthetic alignment before committing.",
+  },
+  {
+    icon: Palette,
+    title: "Curated Material & Finish Options",
+    desc: "Compare tactile laminates, wood tones, stone looks, mirrors, and vendor-supplied wallpapers and upholstery fabrics.",
+  },
+  {
+    icon: MapPin,
+    title: "Site Visits & Requirement Discussions",
+    desc: "On-site evaluation ensures dimensions, site conditions, and layout constraints are reviewed accurately.",
+  },
+  {
+    icon: Layers,
+    title: "Solutions for Different Budgets",
+    desc: "Flexible scope options ranging from single-room feature upgrades to coordinated multi-room interiors.",
   },
 ];
 
 const homeBudgets = [
   {
-    config: "2 BHK Interiors",
-    tag: "Essential & Compact",
-    scope: "Living, Dining, Modular Kitchen & 2 Bedrooms",
-    desc: "Optimized layouts, smart storage, factory-finished modular joinery, and durable BWR marine ply core.",
+    config: "2 BHK Spaces",
+    scope: "Living, Dining, Kitchen & 2 Bedrooms",
     image: scandinavianImage,
   },
   {
-    config: "3 BHK Interiors",
-    tag: "Most Popular",
-    scope: "Living, Dining, Master Suite, Guest & Kids Room",
-    desc: "Complete custom cabinetry, architectural false ceilings, layered lighting, premium laminates, and German hardware.",
+    config: "3 BHK Spaces",
+    scope: "Living, Dining, Bedrooms & Custom Surfaces",
     image: livingLuxuryImage,
   },
   {
     config: "4 BHK & Duplex",
-    tag: "Spacious Luxury",
-    scope: "Grand Living, Dining, Lounge, 4 Luxury Bedrooms",
-    desc: "Architectural fluted paneling, walk-in closets, bespoke quartz island, and gallery-grade acoustic accents.",
+    scope: "Expansive Walls, Ceilings, Flooring & Joinery",
     image: livingRoomImage,
   },
   {
-    config: "Luxury Villas",
-    tag: "Turnkey Bespoke",
-    scope: "End-to-End Architectural Joinery & Styling",
-    desc: "Imported hardware, natural veneers, custom entertainment pavilions, and complete turnkey civil execution.",
+    config: "Independent Homes",
+    scope: "Coordinated Multi-Room Interior Upgrades",
     image: wardrobeImage,
   },
 ];
@@ -247,205 +325,97 @@ const homeBudgets = [
 const interiorStyles = [
   {
     name: "Modern Luxury",
-    desc: "Rich veneers, ambient cove lighting, warm brass accents, and subtle marble textures.",
     image: livingLuxuryImage,
   },
   {
     name: "Contemporary",
-    desc: "Clean geometric profiles, neutral undertones, textured fabrics, and purposeful ergonomics.",
     image: livingRoomImage,
   },
   {
     name: "Minimalist",
-    desc: "Uncluttered surfaces, hidden touch-to-open storage, muted palettes, and tranquil spatial flow.",
     image: scandinavianImage,
   },
   {
-    name: "Scandinavian",
-    desc: "Light natural oak, abundant sunlight, tactile boucle fabrics, and relaxed residential warmth.",
+    name: "Warm Natural",
     image: materialsImage,
   },
   {
     name: "Classic Elegance",
-    desc: "Refined wall moldings, rich deep tones, soft brass detailing, and timeless architectural grace.",
     image: bedroomImage,
   },
   {
-    name: "Indian Contemporary",
-    desc: "Warm teak finishes, artisanal textures, brass trims, and modern clean-lined silhouettes.",
+    name: "Soft Functional",
     image: kitchenImage,
-  },
-];
-
-const trustedPartners = [
-  {
-    name: "Hettich",
-    category: "German Hardware & Drawer Systems",
-    logo: "https://icon.horse/icon/hettich.com",
-  },
-  {
-    name: "Hafele",
-    category: "Architectural Fittings & Hinges",
-    logo: "https://icon.horse/icon/hafele.com",
-  },
-  {
-    name: "Saint-Gobain",
-    category: "High-Clarity Glass & Mirrors",
-    logo: "https://icon.horse/icon/saint-gobain.com",
-  },
-  {
-    name: "Merino",
-    category: "High-Pressure Premium Laminates",
-    logo: "https://icon.horse/icon/merinogroup.com",
-  },
-  {
-    name: "Blum",
-    category: "Precision Motion & Lift Systems",
-    logo: "https://icon.horse/icon/blum.com",
-  },
-  {
-    name: "Asian Paints",
-    category: "Royale Luxury Low-VOC Finishes",
-    logo: "https://icon.horse/icon/asianpaints.com",
-  },
-  {
-    name: "CenturyPly",
-    category: "BWR Marine Grade Structural Ply",
-    logo: "https://icon.horse/icon/centuryply.com",
-  },
-  {
-    name: "Greenlam",
-    category: "Antibacterial Designer Surfaces",
-    logo: "https://icon.horse/icon/greenlam.com",
-  },
-];
-
-const customerTestimonials = [
-  {
-    quote:
-      "The 45-day move-in guarantee was strictly honoured. From 3D design to the final walk-in wardrobe handover, the finish on our walnut joinery is showroom quality.",
-    author: "Arvind & Priya N.",
-    property: "Prestige Lakeside, Bangalore",
-    rating: 5,
-  },
-  {
-    quote:
-      "Zero hidden fees, zero price escalation midway. The 3D render matched our actual apartment 100%. Our modular kitchen is an absolute dream to cook in.",
-    author: "Dr. Rohit & Shweta K.",
-    property: "My Home Bhooja, Hyderabad",
-    rating: 5,
-  },
-  {
-    quote:
-      "Hue & Pie transformed our builder shell into a refined home. Every millimeter of storage was optimized, and their project coordinator handled all site checks.",
-    author: "Meera & Sameer V.",
-    property: "Oberoi Exquisite, Mumbai",
-    rating: 5,
-  },
-];
-
-const journeySteps = [
-  {
-    number: "01",
-    title: "Consultation & Discovery",
-    phase: "Days 1-5 • Spatial Discovery",
-    desc: "Detailed lifestyle audit, 2D floor-plan review, site measurements, and preliminary transparent budget outline.",
-    icon: Phone,
-  },
-  {
-    number: "02",
-    title: "3D Design & Planning",
-    phase: "Days 6-18 • Concept & Renders",
-    desc: "Photorealistic 3D room renders, physical material sampling (veneers, acrylics, quartz), and finalized locked quotes.",
-    icon: Compass,
-  },
-  {
-    number: "03",
-    title: "Factory CNC Fabrication",
-    phase: "Days 19-38 • Precision Build",
-    desc: "Automated computer-controlled panel cutting, PUR edge sealing, and 140-point quality audit in our factory.",
-    icon: Wrench,
-  },
-  {
-    number: "04",
-    title: "Clean Handover & Move-In",
-    phase: "Days 39-45 • Handover",
-    desc: "Rapid 10-day clean modular assembly on site, acoustic checks, post-install deep cleaning, and 10-year warranty certificate.",
-    icon: KeyRound,
   },
 ];
 
 const faqs = [
   {
-    question: "What is covered under Hue & Pie’s 10-year warranty?",
+    question: "How do Hue & Pie's four specialist websites work together?",
     answer:
-      "Our 10-year genuine warranty covers our Boiling Water Resistant (BWR) marine plywood core against bubbling, termite damage, and delamination, along with certified German hinges and drawer runners against manufacturing defects.",
+      "Hue & Pie serves as the main studio portfolio, while Wall Design, Ceiling Design, Flooring Solutions, and Mirror Design each offer focused design browsing. You can explore each dedicated studio and submit an enquiry from any site to our team.",
   },
   {
-    question: "How do you guarantee the 45-day move-in timeline?",
+    question: "Are Furnishings & Textures available alongside your interior services?",
     answer:
-      "We pre-fabricate all modular components with precision computer-controlled CNC machinery in our factory while civil work happens on site. On-site installation takes only 10-14 days, completely eliminating traditional carpenter delays.",
+      "Yes. Along with wall, ceiling, flooring, and mirror design, we assist with curtains, window blinds, sofa covers, fabrics, textures, finishes, and vendor-supplied wallpaper collections.",
   },
   {
-    question: "Can we customize dimensions, colors, and materials?",
+    question: "Do you manufacture wallpapers in-house?",
     answer:
-      "Yes, 100%. We do not force rigid catalog dimensions. Every wardrobe, kitchen module, and living console is built down to the exact millimeter of your floor plan with your choice of laminates, acrylics, or veneers.",
+      "No. Our wallpaper options are curated vendor-supplied collections rather than manufactured by Hue & Pie, allowing us to help you pair reliable patterns and textures with your overall interior scheme.",
   },
   {
-    question: "How does the transparent payment schedule work?",
+    question: "How do I get pricing for my space?",
     answer:
-      "We operate on clear milestone-based payments tied to verified project stages: Initial Booking (10%), 3D Design Approval & Production Initiation (40%), Factory Ready Dispatch (40%), and Final Handover Audit (10%). No surprise escalations.",
+      "Submit your enquiry with your preferred service, project location, and requirements. Our team will connect with you, arrange a site visit to assess dimensions and site conditions, and share a tailored quotation.",
   },
   {
-    question: "Which cities do you currently execute projects in?",
-    answer:
-      "We currently design and deliver complete home interiors across Bangalore, Hyderabad, and Mumbai, with dedicated local design studios and site supervision teams in each city.",
+    question: "Where is Hue & Pie located and how can I contact you directly?",
+    answer: `Our studio is located at ${HUE_PIE_CONTACT.address}. You can also call or WhatsApp us at ${HUE_PIE_CONTACT.phoneDisplay} or email ${HUE_PIE_CONTACT.email}.`,
   },
 ];
 
 function HomePage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   const [consultationOpen, setConsultationOpen] = useState(false);
   const [consultationService, setConsultationService] = useState("");
   const [consultationStyle, setConsultationStyle] = useState("");
 
-  const [projectModalOpen, setProjectModalOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<ProjectDetail | null>(null);
-
   const [activeProjectFilter, setActiveProjectFilter] = useState("All");
   const [activeTransformationTab, setActiveTransformationTab] = useState(0);
 
-  // Quick Hero Form State
+  // Hero Compact Enquiry Form (SMTP)
   const [heroForm, setHeroForm] = useState({
     name: "",
     phone: "",
-    city: "Bangalore",
-    bhk: "3 BHK",
+    serviceVertical: "Wall Design",
+    requirements: "",
   });
+  const [heroSubmitting, setHeroSubmitting] = useState(false);
+  const [heroSuccess, setHeroSuccess] = useState(false);
+  const [heroError, setHeroError] = useState<string | null>(null);
+
+  // Final Consultation Section Form (SMTP)
+  const [contactForm, setContactForm] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    serviceVertical: "Wall Design",
+    location: "",
+    requirements: "",
+    preferredVisitDetails: "Site Visit Requested — Flexible Dates",
+  });
+  const [contactSubmitting, setContactSubmitting] = useState(false);
+  const [contactSuccess, setContactSuccess] = useState(false);
+  const [contactError, setContactError] = useState<string | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolledPastHero(window.scrollY > 40);
-      setShowScrollTop(window.scrollY > 400);
-    };
+    const handleScroll = () => setShowScrollTop(window.scrollY > 400);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  // Lock body scroll when full-screen mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileMenuOpen]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -455,286 +425,494 @@ function HomePage() {
     setConsultationService(service);
     setConsultationStyle(style);
     setConsultationOpen(true);
-    setMobileMenuOpen(false);
   };
 
-  const handleOpenProjectDetails = (proj: ProjectDetail) => {
-    setSelectedProject(proj);
-    setProjectModalOpen(true);
-  };
-
-  const handleHeroFormSubmit = (e: React.FormEvent) => {
+  const handleHeroFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!heroForm.name || !heroForm.phone) return;
-    handleOpenConsultation(`Complete Interiors (${heroForm.bhk})`, `Location: ${heroForm.city}`);
+    if (!heroForm.name.trim() || !heroForm.phone.trim()) return;
+
+    setHeroSubmitting(true);
+    setHeroError(null);
+
+    try {
+      const result = await submitEnquiryServerFn({
+        data: {
+          name: heroForm.name,
+          phone: heroForm.phone,
+          serviceVertical: heroForm.serviceVertical,
+          requirements: heroForm.requirements,
+          sourceWebsite: "Hue & Pie Main Website (Hero Enquiry Form)",
+        },
+      });
+
+      if (result.ok) {
+        setHeroSuccess(true);
+      } else {
+        setHeroError(
+          result.error ||
+            "Unable to deliver via email server right now. Please reach us directly via phone or WhatsApp.",
+        );
+      }
+    } catch (err) {
+      setHeroError(
+        err instanceof Error
+          ? err.message
+          : "Network error submitting enquiry. Please use WhatsApp or direct phone.",
+      );
+    } finally {
+      setHeroSubmitting(false);
+    }
   };
 
-  const filteredProjects =
-    activeProjectFilter === "All"
-      ? featuredProjects
-      : featuredProjects.filter((p) =>
-        p.category.toLowerCase().includes(activeProjectFilter.toLowerCase()),
+  const handleContactFormSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!contactForm.name.trim() || !contactForm.phone.trim()) return;
+
+    setContactSubmitting(true);
+    setContactError(null);
+
+    try {
+      const result = await submitEnquiryServerFn({
+        data: {
+          name: contactForm.name,
+          phone: contactForm.phone,
+          email: contactForm.email,
+          serviceVertical: contactForm.serviceVertical,
+          location: contactForm.location,
+          requirements: contactForm.requirements,
+          preferredVisitDetails: contactForm.preferredVisitDetails,
+          sourceWebsite: "Hue & Pie Main Website (Consultation Section)",
+        },
+      });
+
+      if (result.ok) {
+        setContactSuccess(true);
+      } else {
+        setContactError(
+          result.error ||
+            "Unable to deliver via email server right now. Please reach us directly via phone or WhatsApp.",
+        );
+      }
+    } catch (err) {
+      setContactError(
+        err instanceof Error
+          ? err.message
+          : "Network error submitting consultation request. Please call or WhatsApp us.",
       );
+    } finally {
+      setContactSubmitting(false);
+    }
+  };
+
+  const filteredInspiration =
+    activeProjectFilter === "All"
+      ? inspirationShowcase
+      : inspirationShowcase.filter((item) => item.vertical === activeProjectFilter);
 
   return (
     <main className="bg-[#FFFDE8] text-[#2B2230] min-h-screen selection:bg-[#664465] selection:text-[#FFFDE8] font-sans antialiased text-base">
-      {/* Unified Site Header */}
       <SiteHeader activePage="home" onOpenConsultation={handleOpenConsultation} />
 
       {/* =========================================================================
-          SECTION 01 - HERO
+          2.1 HERO SECTION — Headline, Description, Visual, CTA & Compact Enquiry Form
           ========================================================================= */}
       <section
         className="relative min-h-screen lg:min-h-svh flex items-center overflow-hidden bg-[#664465]"
         id="home"
       >
-        {/* Background image */}
         <img
           src={livingLuxuryImage}
-          alt="Sunlit luxury living room designed by Hue & Pie"
+          alt="Thoughtful modern living space designed by Hue & Pie"
           width={1808}
           height={1200}
           fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover object-center"
-          style={{ zIndex: 0, transform: "translateZ(0)" }}
+          style={{ zIndex: 0 }}
         />
-        {/* Overlay  -  strong left shade on desktop, full dark backdrop on mobile */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[#2B2230]/75 sm:bg-transparent"
           style={{
             zIndex: 1,
             background: [
-              "linear-gradient(90deg, rgba(43,34,48,0.97) 0%, rgba(43,34,48,0.90) 40%, rgba(43,34,48,0.60) 65%, rgba(43,34,48,0.10) 100%)",
-              "linear-gradient(0deg, rgba(43,34,48,0.70) 0%, transparent 50%)",
+              "linear-gradient(90deg, rgba(43,34,48,0.96) 0%, rgba(43,34,48,0.88) 42%, rgba(43,34,48,0.58) 68%, rgba(43,34,48,0.16) 100%)",
+              "linear-gradient(0deg, rgba(43,34,48,0.72) 0%, transparent 50%)",
             ].join(", "),
           }}
         />
 
-          {/* Content wrapper */}
-          <div className="relative w-full section-wrap" style={{ zIndex: 2 }}>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center py-28 lg:py-24">
+        <div className="relative w-full section-wrap" style={{ zIndex: 2 }}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center py-28 lg:py-24">
+            {/* Left Headline & Intro */}
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              className="lg:col-span-7 flex flex-col"
+            >
+              <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C9A97A] mb-5">
+                <span className="w-6 h-px bg-[#C9A97A]" />
+                Hue &amp; Pie &bull; Interior &amp; Home-Improvement Solutions
+              </span>
 
-              {/* ── Left: headline + sub + CTA ── */}
-              <motion.div
-                initial={{ opacity: 0, y: 32 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75 }}
-                className="lg:col-span-7 flex flex-col"
+              <h1
+                className="font-serif font-normal text-[#FFFDE8] leading-[1.12] tracking-tight mb-5"
+                style={{ fontSize: "clamp(36px, 5.2vw, 66px)" }}
               >
-                {/* Eyebrow */}
-                <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C9A97A] mb-5">
-                  <span className="w-6 h-px bg-[#C9A97A]" />
-                  India's Premium Home Interiors
-                </span>
+                Thoughtful Interiors,
+                <br />
+                <em className="text-[#C9A97A] italic">Shaped Around You.</em>
+              </h1>
 
-                {/* Main headline */}
-                <h1 className="font-serif font-normal text-[#FFFDE8] leading-[1.12] tracking-tight mb-5"
-                    style={{ fontSize: "clamp(36px, 5.5vw, 68px)" }}>
-                  Beautiful Homes,<br />
-                  <em className="text-[#C9A97A] italic">Designed for You.</em>
-                </h1>
-
-                {/* Subline */}
-                <p className="text-[#FFFDE8]/85 leading-relaxed mb-8 max-w-[520px]"
-                   style={{ fontSize: "clamp(15px, 1.2vw, 18px)" }}>
-                  End-to-end home interiors tailored to your lifestyle, space, and budget  - 
-                  factory precision, 45-day move-in guarantee, and genuine craftsmanship.
-                </p>
-
-                {/* CTA buttons */}
-                <div className="hero-actions flex flex-wrap items-center gap-3">
-                  {/* 2. Hero Primary Gold CTA Button */}
-                  <button
-                    type="button"
-                    onClick={() => handleOpenConsultation()}
-                   
-                    className="btn-gold-cta px-6 sm:px-7 py-3 sm:py-3.5 text-sm font-bold shadow-lg hover:shadow-xl w-auto"
-                  >
-                    <span style={{ color: "#FFFFFF" }}>Get Free Quote</span>
-                    <ArrowUpRight size={16} color="#FFFFFF" className="shrink-0" />
-                  </button>
-                  <a
-                    href="#projects"
-                    style={{ color: "#FFFFFF" }}
-                    className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full border border-white/60 bg-white/10 backdrop-blur-sm !text-white font-semibold text-sm hover:bg-white/20 transition-all cursor-pointer shadow-sm hover:shadow-md w-auto"
-                  >
-                    <span style={{ color: "#FFFFFF" }}>See Our Work</span>
-                    <ArrowUpRight size={16} color="#FFFFFF" className="shrink-0" />
-                  </a>
-                </div>
-              </motion.div>
-
-              {/* ── Right: form card  -  visible on mobile and desktop ── */}
-              <motion.div
-                initial={{ opacity: 0, y: 32 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75, delay: 0.18 }}
-                id="hero-consultation-card"
-                className="block lg:col-span-5 w-full mt-8 lg:mt-0"
+              <p
+                className="text-[#FFFDE8]/85 leading-relaxed mb-8 max-w-[540px]"
+                style={{ fontSize: "clamp(15px, 1.15vw, 18px)" }}
               >
-              <div className="rounded-[28px] overflow-hidden shadow-2xl border border-[#FFFDE8]/15"
-                   style={{ background: "rgba(255,253,232,0.96)", backdropFilter: "blur(24px)" }}>
+                Explore coordinated home-improvement and interior solutions from Hue &amp; Pie across
+                architectural walls, ceilings, flooring, mirrors, and curated furnishings &amp;
+                textures — backed by personalised site consultation.
+              </p>
 
-                {/* Card header */}
-                <div className="px-6 sm:px-8 pt-6 pb-5 border-b border-[#E3D9C6]" style={{ background: "rgba(243,236,221,0.5)" }}>
-                  <div className="flex items-center gap-2 mb-2">
+              <div className="hero-actions flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => handleOpenConsultation("Wall Design")}
+                  className="btn-gold-cta px-6 sm:px-7 py-3 sm:py-3.5 text-sm font-bold shadow-lg hover:shadow-xl w-auto"
+                >
+                  <span style={{ color: "#FFFFFF" }}>Request a Consultation</span>
+                  <ArrowUpRight size={16} color="#FFFFFF" className="shrink-0" />
+                </button>
+                <a
+                  href="#services"
+                  style={{ color: "#FFFFFF" }}
+                  className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full border border-white/60 bg-white/10 backdrop-blur-sm !text-white font-semibold text-sm hover:bg-white/20 transition-all cursor-pointer shadow-sm w-auto"
+                >
+                  <span style={{ color: "#FFFFFF" }}>Our Design Services</span>
+                  <ArrowRight size={16} color="#FFFFFF" className="shrink-0" />
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Right Compact Hero Enquiry Form */}
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              id="hero-consultation-card"
+              className="block lg:col-span-5 w-full mt-4 lg:mt-0"
+            >
+              <div
+                className="rounded-[28px] overflow-hidden shadow-2xl border border-[#FFFDE8]/15"
+                style={{ background: "rgba(255,253,232,0.97)", backdropFilter: "blur(24px)" }}
+              >
+                <div
+                  className="px-6 sm:px-7 pt-6 pb-4 border-b border-[#E3D9C6]"
+                  style={{ background: "rgba(243,236,221,0.5)" }}
+                >
+                  <div className="flex items-center gap-2 mb-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#664465]" />
                     <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#664465]">
-                      Free 3D Consultation
+                      Quick Project Enquiry
                     </span>
                   </div>
-                  <h2 className="font-serif text-[22px] sm:text-[26px] font-normal text-[#2B2230] leading-tight">
-                    Talk to a Senior Designer
+                  <h2 className="font-serif text-[22px] sm:text-[25px] font-normal text-[#2B2230] leading-tight">
+                    Connect With Hue &amp; Pie
                   </h2>
-                  <p className="text-sm text-[#6B5F6B] mt-1">
-                    Get an itemised 3D plan &amp; accurate quote  -  zero obligation.
+                  <p className="text-xs sm:text-sm text-[#6B5F6B] mt-1">
+                    Choose a service and share a short note to arrange a site visit.
                   </p>
                 </div>
 
-                {/* Form */}
-                <form onSubmit={handleHeroFormSubmit} className="px-6 sm:px-8 py-6 space-y-4">
-                  {/* Name */}
-                  <div className="relative">
-                    <input
-                      type="text"
-                      required
-                      id="hero-name"
-                      placeholder=" "
-                      value={heroForm.name}
-                      onChange={(e) => setHeroForm({ ...heroForm, name: e.target.value })}
-                      className="peer w-full px-4 pt-5 pb-2.5 rounded-2xl bg-white border border-[#E3D9C6] text-[#2B2230] text-sm placeholder-transparent focus:outline-none focus:border-[#664465] focus:ring-1 focus:ring-[#664465]/20 transition-all"
-                    />
-                    <label
-                      htmlFor="hero-name"
-                      className="absolute left-4 top-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#664465] peer-placeholder-shown:top-[13px] peer-placeholder-shown:text-sm peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal peer-placeholder-shown:text-[#6B5F6B]/55 peer-placeholder-shown:font-normal transition-all pointer-events-none"
+                {heroSuccess ? (
+                  <div className="px-6 sm:px-7 py-10 text-center space-y-4">
+                    <div className="w-14 h-14 mx-auto rounded-full bg-[#EFE6EE] flex items-center justify-center text-[#664465]">
+                      <CheckCircle2 className="w-8 h-8" />
+                    </div>
+                    <h3 className="font-serif text-2xl text-[#2B2230]">Enquiry Sent</h3>
+                    <p className="text-xs sm:text-sm text-[#6B5F6B] leading-relaxed">
+                      Thank you, <strong>{heroForm.name}</strong>. Your{" "}
+                      <strong>{heroForm.serviceVertical}</strong> enquiry has been sent to{" "}
+                      <strong>{HUE_PIE_CONTACT.email}</strong>. Our team will contact you at{" "}
+                      <strong>{heroForm.phone}</strong>.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setHeroSuccess(false);
+                        setHeroForm({
+                          name: "",
+                          phone: "",
+                          serviceVertical: "Wall Design",
+                          requirements: "",
+                        });
+                      }}
+                      className="btn-secondary text-xs px-5 py-2.5"
                     >
-                      Your Full Name
-                    </label>
+                      Send Another Enquiry
+                    </button>
                   </div>
-
-                  {/* Phone */}
-                  <div className="flex rounded-2xl border border-[#E3D9C6] bg-white overflow-hidden focus-within:border-[#664465] focus-within:ring-1 focus-within:ring-[#664465]/20 transition-all">
-                    <span className="px-4 flex items-center text-[#664465] font-bold text-sm border-r border-[#E3D9C6] bg-[#F3ECDD] shrink-0">+91</span>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="Phone number"
-                      value={heroForm.phone}
-                      onChange={(e) => setHeroForm({ ...heroForm, phone: e.target.value })}
-                      className="w-full px-4 py-3.5 text-sm text-[#2B2230] placeholder:text-[#6B5F6B]/50 bg-transparent focus:outline-none"
-                    />
-                  </div>
-
-                  {/* City + BHK */}
-                  <div className="grid grid-cols-2 gap-3">
-                    {[
-                      {
-                        id: "hero-city", label: "City", value: heroForm.city,
-                        onChange: (v: string) => setHeroForm({ ...heroForm, city: v }),
-                        options: ["Bangalore", "Hyderabad", "Mumbai", "Pune"],
-                      },
-                      {
-                        id: "hero-bhk", label: "Property", value: heroForm.bhk,
-                        onChange: (v: string) => setHeroForm({ ...heroForm, bhk: v }),
-                        options: ["1 BHK", "2 BHK", "3 BHK", "4+ BHK / Villa"],
-                      },
-                    ].map((f) => (
-                      <div key={f.id} className="relative">
-                        <select
-                          id={f.id}
-                          value={f.value}
-                          onChange={(e) => f.onChange(e.target.value)}
-                          className="w-full px-4 pt-5 pb-2.5 rounded-2xl bg-white border border-[#E3D9C6] text-[#2B2230] text-sm focus:outline-none focus:border-[#664465] appearance-none cursor-pointer"
+                ) : (
+                  <form onSubmit={handleHeroFormSubmit} className="px-6 sm:px-7 py-5 space-y-3.5">
+                    {heroError && (
+                      <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs space-y-1.5">
+                        <div className="flex items-start gap-2 font-medium">
+                          <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                          <span>{heroError}</span>
+                        </div>
+                        <a
+                          href={HUE_PIE_CONTACT.whatsappHref(
+                            `Hi Hue & Pie, my name is ${heroForm.name} (${heroForm.phone}). Enquiry for ${heroForm.serviceVertical}: ${heroForm.requirements}`,
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#128C7E] underline pl-6"
                         >
-                          {f.options.map((o) => <option key={o} value={o}>{o}</option>)}
-                        </select>
-                        <span className="absolute left-4 top-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#664465] pointer-events-none">
-                          {f.label}
-                        </span>
+                          Message us directly on WhatsApp instead
+                        </a>
                       </div>
-                    ))}
-                  </div>
+                    )}
 
-                  {/* 3. Hero Form Submit Gold CTA Button */}
-                  <button
-                    type="submit"
-                   
-                    className="btn-gold-cta w-full py-3.5 text-sm font-bold shadow-lg hover:shadow-xl"
-                  >
-                    <span style={{ color: "#FFFFFF" }}>Get Free Quote</span>
-                    <ArrowUpRight size={16} color="#FFFFFF" className="shrink-0" />
-                  </button>
+                    {/* Name */}
+                    <div className="relative">
+                      <input
+                        type="text"
+                        required
+                        id="hero-name"
+                        placeholder=" "
+                        value={heroForm.name}
+                        onChange={(e) => setHeroForm({ ...heroForm, name: e.target.value })}
+                        className="peer w-full px-4 pt-5 pb-2 rounded-2xl bg-white border border-[#E3D9C6] text-[#2B2230] text-sm placeholder-transparent focus:outline-none focus:border-[#664465] focus:ring-1 focus:ring-[#664465]/20 transition-all"
+                      />
+                      <label
+                        htmlFor="hero-name"
+                        className="absolute left-4 top-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#664465] peer-placeholder-shown:top-[13px] peer-placeholder-shown:text-sm peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal peer-placeholder-shown:text-[#6B5F6B]/60 peer-placeholder-shown:font-normal transition-all pointer-events-none"
+                      >
+                        Your Full Name *
+                      </label>
+                    </div>
 
-                  <p className="text-[11px] text-center text-[#6B5F6B] flex items-center justify-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#664465]" />
-                    <span>100% Free &bull; Zero Spam &bull; Direct Designer Callback</span>
-                  </p>
-                </form>
+                    {/* Phone */}
+                    <div className="flex rounded-2xl border border-[#E3D9C6] bg-white overflow-hidden focus-within:border-[#664465] focus-within:ring-1 focus-within:ring-[#664465]/20 transition-all">
+                      <span className="px-3.5 flex items-center text-[#664465] font-bold text-sm border-r border-[#E3D9C6] bg-[#F3ECDD] shrink-0">
+                        +91
+                      </span>
+                      <input
+                        type="tel"
+                        required
+                        aria-label="Phone number"
+                        placeholder="Phone number *"
+                        value={heroForm.phone}
+                        onChange={(e) => setHeroForm({ ...heroForm, phone: e.target.value })}
+                        className="w-full px-3.5 py-3 text-sm text-[#2B2230] placeholder:text-[#6B5F6B]/60 bg-transparent focus:outline-none"
+                      />
+                    </div>
+
+                    {/* Service Vertical */}
+                    <div className="relative">
+                      <select
+                        id="hero-vertical"
+                        value={heroForm.serviceVertical}
+                        onChange={(e) =>
+                          setHeroForm({ ...heroForm, serviceVertical: e.target.value })
+                        }
+                        className="w-full px-4 pt-5 pb-2 rounded-2xl bg-white border border-[#E3D9C6] text-[#2B2230] text-sm focus:outline-none focus:border-[#664465] cursor-pointer"
+                      >
+                        {SERVICE_VERTICAL_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                      <span className="absolute left-4 top-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#664465] pointer-events-none">
+                        Interior Service
+                      </span>
+                    </div>
+
+                    {/* Short Description */}
+                    <div>
+                      <textarea
+                        rows={2}
+                        placeholder="Short description of your requirement (rooms, location, ideas)..."
+                        value={heroForm.requirements}
+                        onChange={(e) =>
+                          setHeroForm({ ...heroForm, requirements: e.target.value })
+                        }
+                        className="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#E3D9C6] text-sm text-[#2B2230] placeholder:text-[#6B5F6B]/60 focus:outline-none focus:border-[#664465] focus:ring-1 focus:ring-[#664465]/20 resize-none"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={heroSubmitting}
+                      className="btn-gold-cta w-full py-3.5 text-sm font-bold shadow-lg hover:shadow-xl disabled:opacity-60"
+                    >
+                      {heroSubmitting ? (
+                        <>
+                          <Loader2 size={16} className="animate-spin" color="#FFFFFF" />
+                          <span style={{ color: "#FFFFFF" }}>Sending Enquiry...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span style={{ color: "#FFFFFF" }}>Submit Enquiry</span>
+                          <ArrowUpRight size={16} color="#FFFFFF" className="shrink-0" />
+                        </>
+                      )}
+                    </button>
+
+                    <p className="text-[11px] text-center text-[#6B5F6B] flex items-center justify-center gap-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#664465]" />
+                      <span>Direct Consultation &bull; {HUE_PIE_CONTACT.phoneDisplay}</span>
+                    </p>
+                  </form>
+                )}
               </div>
             </motion.div>
-
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 02 - WHY CHOOSE HUE & PIE? (4 TRUST INDICATORS ROW)
+          2.2 OUR DESIGN SERVICES — Four Specialist Studios
           ========================================================================= */}
-      <section className="py-16 sm:py-20 bg-[#F3ECDD]/50 border-b border-[#E3D9C6]" id="why-us">
-        <div className="section-wrap">
+      <section
+        className="py-16 sm:py-24 bg-[#664465] text-[#FFFDE8] relative overflow-hidden"
+        id="services"
+      >
+        <div className="section-wrap relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center max-w-2xl mx-auto mb-10 sm:mb-14"
+            className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
           >
-            <h2 className="section-title text-[#2B2230] mb-2">Why We're Different</h2>
-            <p className="text-base sm:text-lg text-[#6B5F6B]">
-              Engineered precision, fixed transparent pricing, and commitments backed by guarantee.
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A97A] block mb-2.5">
+              Four Specialised Studios
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal text-[#FFFDE8] mb-3 leading-tight">
+              Our Design Services
+            </h2>
+            <p className="text-sm sm:text-base text-[#FFFDE8]/80 leading-relaxed">
+              Visit each dedicated Hue &amp; Pie design studio to browse curated surface finishes
+              and architectural solutions tailored to your space.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                stat: "45 Days",
-                title: "Handover Guarantee",
-                desc: "Precision factory pre-fabrication ensures timely move-in with penalty-backed commitment.",
-              },
-              {
-                stat: "10 Years",
-                title: "Genuine Warranty",
-                desc: "Boiling Water Resistant (BWR) marine ply and certified soft-close German hardware.",
-              },
-              {
-                stat: "140+",
-                title: "Quality Checks",
-                desc: "Multi-stage factory audits for edge-banding, joint alignment, moisture, and load tolerance.",
-              },
-              {
-                stat: "0%",
-                title: "Hidden Costs",
-                desc: "Itemized quotes locked before manufacturing. What you sign is what you pay.",
-              },
-            ].map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 25 }}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {conceptVerticalCards.map((card, idx) => (
+              <motion.a
+                key={card.id}
+                href={card.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -4 }}
-                className="p-6 rounded-[24px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs hover:border-[#664465] hover:shadow-md transition-all"
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                whileHover={{ y: -5 }}
+                className="group rounded-[28px] overflow-hidden bg-[#FFFDE8] text-[#2B2230] border border-white/15 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col"
               >
-                <span className="font-serif text-3xl sm:text-4xl font-bold text-[#664465] block mb-2">
-                  {item.stat}
-                </span>
-                <h3 className="font-sans text-base sm:text-lg font-medium text-[#2B2230] mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-[#2B2230] leading-relaxed">{item.desc}</p>
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F3ECDD]">
+                  <img
+                    src={card.image}
+                    alt={card.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <div className="p-6 sm:p-7 flex items-center justify-between gap-4 bg-[#FFFDE8]">
+                  <h3 className="font-serif text-2xl sm:text-[26px] font-medium text-[#2B2230] group-hover:text-[#664465] transition-colors">
+                    {card.title}
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#664465] text-[#FFFDE8] text-xs font-semibold group-hover:bg-[#4F3150] transition-colors shrink-0">
+                    <span>{card.buttonLabel}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          2.3 FURNISHINGS & TEXTURES SECTION
+          ========================================================================= */}
+      <section
+        className="py-16 sm:py-24 bg-[#F3ECDD]/50 border-b border-[#E3D9C6]"
+        id="furnishings"
+      >
+        <div className="section-wrap">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="max-w-2xl"
+            >
+              <span className="eyebrow block mb-2">Additional Collection</span>
+              <h2 className="section-title text-[#2B2230] mb-3">Furnishings &amp; Textures</h2>
+              <p className="text-base sm:text-lg text-[#6B5F6B] leading-relaxed">
+                Complement your walls, ceilings, flooring, and mirrors with soft furnishings, window
+                treatments, and surface finishes curated around your space.
+              </p>
+            </motion.div>
+
+            <button
+              type="button"
+              onClick={() => handleOpenConsultation("Furnishings & Textures")}
+              className="btn-primary px-6 py-3 text-xs sm:text-sm shrink-0 w-fit"
+            >
+              <span>Enquire About Furnishings &amp; Textures</span>
+              <ArrowUpRight size={15} />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            {furnishingsCategories.map((item, idx) => (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.06 }}
+                whileHover={{ y: -4 }}
+                onClick={() =>
+                  handleOpenConsultation(
+                    "Furnishings & Textures",
+                    `Category: ${item.name}`,
+                  )
+                }
+                className="group cursor-pointer rounded-[24px] overflow-hidden bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs hover:border-[#664465] hover:shadow-xl transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3ECDD]">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    {item.vendorNote && (
+                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#2B2230]/80 backdrop-blur-sm text-[#FFFDE8] text-[10px] font-semibold uppercase tracking-wider">
+                        {item.vendorNote}
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#2B2230] group-hover:text-[#664465] transition-colors mb-2">
+                      {item.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#6B5F6B] leading-relaxed">
+                      {item.note}
+                    </p>
+                  </div>
+                </div>
+                <div className="px-6 pb-5 pt-3 border-t border-[#E3D9C6]/70 flex items-center justify-between text-xs font-semibold text-[#664465]">
+                  <span>Request Swatch Consultation</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
               </motion.div>
             ))}
           </div>
@@ -742,321 +920,7 @@ function HomePage() {
       </section>
 
       {/* =========================================================================
-          SECTION 03 - HOMES FOR EVERY BUDGET (2 IMAGES PER ROW, NO BADGES)
-          ========================================================================= */}
-      <section className="py-14 sm:py-24 section-wrap" id="budgets">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
-        >
-          <h2 className="section-title text-[#2B2230] mb-2">Spaces for Every Budget</h2>
-          <p className="text-base sm:text-lg text-[#6B5F6B]">
-            Explore beautiful interiors designed around your needs and budget.
-          </p>
-        </motion.div>
-
-        {/* Mobile: Horizontal Side-Scrolling / Tablet & Desktop: 2 Cards per Row */}
-        <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 gap-5 px-1 -mx-1 md:grid md:grid-cols-2 md:gap-8 lg:gap-10 md:overflow-visible md:pb-0">
-          {homeBudgets.map((item, idx) => (
-            <motion.div
-              key={item.config}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-              whileHover={{ y: -6 }}
-              onClick={() => handleOpenConsultation(item.config)}
-              className="shrink-0 w-[84vw] max-w-[360px] snap-center md:w-auto md:max-w-none rounded-[28px] overflow-hidden bg-[#FFFDE8] border border-[#E3D9C6] shadow-sm hover:shadow-2xl hover:border-[#664465] transition-all duration-300 group cursor-pointer flex flex-col"
-            >
-              {/* Clean Image on top */}
-              <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[#F3ECDD]">
-                <img
-                  src={item.image}
-                  alt={item.config}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-              {/* Clean content below */}
-              <div className="p-6 bg-[#FFFDE8] flex items-center justify-between gap-4">
-                <h3 className="font-serif text-2xl font-medium text-[#2B2230] group-hover:text-[#664465] transition-colors">
-                  {item.config}
-                </h3>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#664465] group-hover:translate-x-1 transition-transform shrink-0">
-                  Explore <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 04 - OUR INTERIORS OFFERING (3 COMPACT CARDS)
-          ========================================================================= */}
-      <section className="py-16 sm:py-24 bg-[#F3ECDD]/40 border-y border-[#E3D9C6]" id="offerings">
-        <div className="section-wrap">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-2xl mx-auto mb-10 sm:mb-14"
-          >
-            <h2 className="section-title text-[#2B2230] mb-2">What We Do</h2>
-            <p className="text-base sm:text-lg text-[#6B5F6B]">
-              Comprehensive interior solutions crafted with thoughtful design and premium materials.
-            </p>
-          </motion.div>
-
-          <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 gap-5 px-1 -mx-1 md:grid md:grid-cols-3 md:gap-6 sm:gap-8 md:overflow-visible md:pb-0">
-            {/* Card 1: Our Services */}
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              whileHover={{ y: -4 }}
-              className="shrink-0 w-[84vw] max-w-[340px] snap-center md:w-auto md:max-w-none p-7 sm:p-8 rounded-[26px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs"
-            >
-              <div className="w-12 h-12 rounded-2xl bg-[#664465]/10 text-[#664465] flex items-center justify-center mb-5">
-                <Layout className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif text-2xl font-medium text-[#2B2230] mb-4">Services</h3>
-              <ul className="space-y-3.5 text-sm sm:text-base text-[#2B2230]">
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>Modular Kitchens &amp; Breakfast Counters</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>Custom Wardrobes &amp; Walk-in Closets</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>False Ceiling &amp; Layered Ambient Lighting</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>Living Consoles, TV Units &amp; Fluted Paneling</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>Complete Turnkey Civil &amp; Move-in Execution</span>
-                </li>
-              </ul>
-            </motion.div>
-
-            {/* Card 2: Design Benefits */}
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              whileHover={{ y: -4 }}
-              className="shrink-0 w-[84vw] max-w-[340px] snap-center md:w-auto md:max-w-none p-7 sm:p-8 rounded-[26px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs"
-            >
-              <div className="w-12 h-12 rounded-2xl bg-[#664465]/10 text-[#664465] flex items-center justify-center mb-5">
-                <Sparkles className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif text-2xl font-medium text-[#2B2230] mb-4">Benefits</h3>
-              <ul className="space-y-3.5 text-sm sm:text-base text-[#2B2230]">
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>Dedicated Senior Architect for Your Home</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>Photorealistic 3D Renders Before Production</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>Custom Space Planning &amp; Storage Ergonomics</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>Unrestricted Dimensions (Zero Catalog Constraints)</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>Dedicated Single-Point Project Coordinator</span>
-                </li>
-              </ul>
-            </motion.div>
-
-            {/* Card 3: Quality & Materials */}
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              whileHover={{ y: -4 }}
-              className="shrink-0 w-[84vw] max-w-[340px] snap-center md:w-auto md:max-w-none p-7 sm:p-8 rounded-[26px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs"
-            >
-              <div className="w-12 h-12 rounded-2xl bg-[#664465]/10 text-[#664465] flex items-center justify-center mb-5">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif text-2xl font-medium text-[#2B2230] mb-4">
-                Materials
-              </h3>
-              <ul className="space-y-3.5 text-sm sm:text-base text-[#2B2230]">
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>100% Calibrated BWR Marine Ply Core (IS:710)</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>Certified Soft-Close German Hardware (Häfele/Hettich)</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>Anti-Bubble Hot-Pressed European Laminates</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>Zero-Formaldehyde &amp; Low-VOC Healthy Finishes</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4.5 h-4.5 text-[#664465] shrink-0" />
-                  <span>140-Point Pre-Dispatch Factory Audit Check</span>
-                </li>
-              </ul>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          FEATURED DIVISION - WALL REVAMP & ARCHITECTURAL PANELING
-          ========================================================================= */}
-      <section className="py-20 sm:py-28 bg-[#664465] text-[#FFFDE8] relative overflow-hidden" id="wall-revamp-feature">
-        <div className="section-wrap relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-14">
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#C9A97A]/40 mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-[#C9A97A]" />
-                <span className="text-xs uppercase tracking-[0.16em] font-bold text-[#C9A97A]">
-                  New Focused Division &bull; 1–3 Day Revamp
-                </span>
-              </div>
-              <h2
-                className="font-serif font-normal text-[#FFFDE8] leading-tight mb-4"
-                style={{ fontSize: "clamp(28px, 4.2vw, 52px)" }}
-              >
-                Signature Wall Revamps &amp; <br />
-                <em className="text-[#C9A97A] italic">Architectural Paneling.</em>
-              </h2>
-              <p className="text-[#FFFDE8]/85 text-base sm:text-lg font-light leading-relaxed max-w-xl">
-                You don't need a 6-month renovation to radically transform your home. Our dedicated
-                Wall Revamp division delivers bespoke living room TV walls, master bedroom headboards,
-                and entryway statements in <strong>1 to 3 days</strong> with zero dust and factory precision.
-              </p>
-            </div>
-
-            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
-              <button
-                type="button"
-                onClick={() => handleOpenConsultation("Wall Revamp & Architectural Paneling")}
-                className="btn-gold-cta px-7 py-3.5 text-sm font-bold shadow-lg hover:shadow-xl w-full sm:w-auto inline-flex items-center justify-center gap-2"
-              >
-                <span style={{ color: "#FFFFFF" }}>Enquire for Wall Revamp</span>
-                <ArrowUpRight size={16} color="#FFFFFF" className="shrink-0" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleOpenConsultation("Wall Revamp In-Home Assessment")}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-white/50 bg-white/10 text-white font-semibold text-sm hover:bg-white/20 transition-all cursor-pointer shadow-sm w-full sm:w-auto"
-              >
-                <span>Book Free Wall Assessment</span>
-                <Phone className="w-4 h-4 text-[#C9A97A]" />
-              </button>
-            </div>
-          </div>
-
-          {/* 3 Featured Wall Revamp Concepts - Mobile Side-Scrolling & Desktop 3-Col Grid */}
-          <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 gap-4 px-1 -mx-1 md:grid md:grid-cols-3 md:gap-6 sm:gap-8 md:overflow-visible md:pb-0">
-            {[
-              {
-                slug: "cloud-wood",
-                name: "Cloud Wood Slatted Wall",
-                code: "HPC-001",
-                room: "Living Room",
-                price: "₹1,20,000",
-                img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=80&auto=format&fit=crop",
-                tagline: "Engineered teak slats with plum feature backdrop and integrated LED cove.",
-              },
-              {
-                slug: "gold-accent",
-                name: "Luminous Gold Foyer Wall",
-                code: "HPC-006",
-                room: "Entrance Foyer",
-                price: "₹1,45,000",
-                img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1600&q=80&auto=format&fit=crop",
-                tagline: "Luminous PVD gold-toned vertical panels paired with tactile stone plaster.",
-              },
-              {
-                slug: "taupe-arc",
-                name: "Taupe Minimalist Arc Wall",
-                code: "HPC-002",
-                room: "Master Bedroom",
-                price: "₹85,000",
-                img: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1200&q=80&auto=format&fit=crop",
-                tagline: "Sculpted taupe curves framing the headboard in zero-VOC microcement.",
-              },
-            ].map((concept) => (
-              <div
-                key={concept.code}
-                className="shrink-0 w-[82vw] max-w-[340px] snap-center md:w-auto md:max-w-none rounded-3xl overflow-hidden bg-white text-[#2B2230] border border-white/10 shadow-xl group hover:shadow-2xl transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div
-                    onClick={() => handleOpenConsultation(`Wall Revamp Concept: ${concept.name}`)}
-                    className="block relative h-64 sm:h-72 w-full overflow-hidden bg-[#F3ECDD] cursor-pointer"
-                  >
-                    <img
-                      src={concept.img}
-                      alt={concept.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <button
-                        type="button"
-                        onClick={() => handleOpenConsultation(`Wall Revamp Concept: ${concept.name}`)}
-                        className="font-serif text-xl sm:text-2xl font-normal text-[#2B2230] hover:text-[#664465] transition-colors text-left"
-                      >
-                        {concept.name}
-                      </button>
-                      <span className="font-serif text-lg font-medium text-[#C9A97A]">{concept.price}</span>
-                    </div>
-                    <p className="text-xs text-[#6B5F6B] leading-relaxed mb-4">{concept.tagline}</p>
-                  </div>
-                </div>
-                <div className="px-6 pb-6 pt-3 border-t border-[#E3D9C6]/60 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-[#664465] flex items-center gap-1">
-                    <Check className="w-3.5 h-3.5 text-[#C9A97A]" /> 1–3 Day Install
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleOpenConsultation(`Wall Revamp Concept: ${concept.name}`)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#2B2230] hover:text-[#664465] transition-colors cursor-pointer"
-                  >
-                    <span>Request Details</span>
-                    <ArrowUpRight size={14} />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 05 - OUR RECENT PROJECTS (CLEAN VISUAL PORTFOLIO GRID)
+          2.4 FEATURED PROJECTS / INSPIRATION (Organised by Vertical)
           ========================================================================= */}
       <section className="py-16 sm:py-24 section-wrap" id="projects">
         <motion.div
@@ -1064,18 +928,26 @@ function HomePage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10"
         >
           <div>
-            <h2 className="section-title text-[#2B2230] mb-2">Recent Work</h2>
+            <span className="eyebrow block mb-2">Design Inspiration</span>
+            <h2 className="section-title text-[#2B2230] mb-2">Featured Design Inspiration</h2>
             <p className="text-base sm:text-lg text-[#6B5F6B]">
-              Real homes designed and delivered across Bangalore, Hyderabad, and Mumbai.
+              Visual directions across Hue &amp; Pie interior spaces. Select any discipline to explore
+              its dedicated studio.
             </p>
           </div>
 
-          {/* Filter Pills */}
           <div className="flex flex-wrap gap-2">
-            {["All", "Living", "Bedrooms", "Kitchens", "Wardrobes"].map((cat) => (
+            {[
+              "All",
+              "Wall Design",
+              "Ceiling Design",
+              "Flooring Solutions",
+              "Mirror Design",
+              "Complete Interiors",
+            ].map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -1088,40 +960,60 @@ function HomePage() {
           </div>
         </motion.div>
 
-        {/* Mobile: Horizontal Side-Scrolling Carousel / Desktop: 2-Col Grid */}
-        <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 gap-5 px-1 -mx-1 md:grid md:grid-cols-2 md:gap-7 md:overflow-visible md:pb-0">
-          {filteredProjects.map((proj, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          {filteredInspiration.map((item, idx) => (
             <motion.div
-              key={proj.id}
-              initial={{ opacity: 0, y: 25 }}
+              key={item.id}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.15 }}
+              transition={{ duration: 0.5, delay: idx * 0.08 }}
               whileHover={{ y: -4 }}
-              onClick={() => handleOpenProjectDetails(proj)}
-              className="shrink-0 w-[84vw] max-w-[360px] snap-center md:w-auto md:max-w-none group cursor-pointer rounded-[26px] overflow-hidden bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs hover:border-[#664465] hover:shadow-xl transition-all flex flex-col"
+              className="rounded-[26px] overflow-hidden bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs hover:border-[#664465] hover:shadow-xl transition-all flex flex-col justify-between group"
             >
-              {/* Clean Image on top */}
-              <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[#F3ECDD]">
-                <img
-                  src={proj.image}
-                  alt={proj.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-              {/* Clean details below image */}
-              <div className="p-5 sm:p-6 bg-[#FFFDE8] flex items-center justify-between gap-3">
-                <div>
-                  <span className="text-[11px] font-semibold tracking-wider uppercase text-[#664465] block mb-1">
-                    {proj.category}
+              <div>
+                <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-[#F3ECDD]">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#664465]/90 text-[#FFFDE8] text-[11px] font-semibold">
+                    {item.vertical}
                   </span>
-                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#2B2230] group-hover:text-[#664465] transition-colors">
-                    {proj.name}
+                </div>
+                <div className="p-6">
+                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#2B2230] mb-2">
+                    {item.title}
                   </h3>
+                  <p className="text-xs sm:text-sm text-[#6B5F6B] leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
-                <div className="w-9 h-9 rounded-full bg-[#F3ECDD] text-[#664465] flex items-center justify-center shrink-0 group-hover:bg-[#664465] group-hover:text-white transition-colors">
-                  <ArrowRight className="w-4 h-4" />
-                </div>
+              </div>
+
+              <div className="px-6 pb-6 pt-3 border-t border-[#E3D9C6]/70">
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-between w-full text-xs font-bold text-[#664465] hover:text-[#4F3150] transition-colors"
+                  >
+                    <span>{item.ctaLabel}</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => handleOpenConsultation(item.serviceTrigger || "Complete Home Interiors")}
+                    className="inline-flex items-center justify-between w-full text-xs font-bold text-[#664465] hover:text-[#4F3150] transition-colors cursor-pointer"
+                  >
+                    <span>{item.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             </motion.div>
           ))}
@@ -1129,52 +1021,53 @@ function HomePage() {
       </section>
 
       {/* =========================================================================
-          SECTION 06 - FIND YOUR HOME INTERIOR STYLE (SPACIOUS 3-COLUMN LUXURY GRID)
+          SPACES FOR DIFFERENT BUDGETS
           ========================================================================= */}
-      <section className="py-16 sm:py-24 bg-[#F3ECDD]/40 border-y border-[#E3D9C6]" id="styles">
+      <section className="py-14 sm:py-20 bg-[#F3ECDD]/40 border-y border-[#E3D9C6]" id="budgets">
         <div className="section-wrap">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center max-w-2xl mx-auto mb-10 sm:mb-14"
+            className="text-center max-w-2xl mx-auto mb-12"
           >
-            <h2 className="section-title text-[#2B2230] mb-2">Choose Your Style</h2>
+            <h2 className="section-title text-[#2B2230] mb-2">Solutions for Every Home Size</h2>
             <p className="text-base sm:text-lg text-[#6B5F6B]">
-              Discover designs that match your taste and lifestyle.
+              Scoped around your apartment or independent home requirements and budget after site assessment.
             </p>
           </motion.div>
 
-          {/* Mobile: Horizontal Side-Scrolling Carousel / Desktop: 3-Col Grid */}
-          <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 gap-5 px-1 -mx-1 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 sm:gap-8 sm:overflow-visible sm:pb-0">
-            {interiorStyles.map((item, idx) => (
+          <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 gap-5 px-1 -mx-1 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 md:overflow-visible md:pb-0">
+            {homeBudgets.map((item, idx) => (
               <motion.div
-                key={item.name}
-                initial={{ opacity: 0, y: 25 }}
+                key={item.config}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -6 }}
-                onClick={() => handleOpenConsultation("", item.name)}
-                className="shrink-0 w-[80vw] max-w-[320px] snap-center sm:w-auto sm:max-w-none group cursor-pointer rounded-[24px] overflow-hidden bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs hover:shadow-xl hover:border-[#664465] transition-all flex flex-col"
+                whileHover={{ y: -5 }}
+                onClick={() => handleOpenConsultation("Complete Home Interiors", item.config)}
+                className="shrink-0 w-[82vw] max-w-[330px] snap-center md:w-auto md:max-w-none rounded-[24px] overflow-hidden bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs hover:shadow-xl hover:border-[#664465] transition-all duration-300 group cursor-pointer flex flex-col"
               >
-                {/* Clean Image on top */}
-                <div className="relative h-56 sm:h-64 lg:h-72 w-full overflow-hidden bg-[#F3ECDD]">
+                <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-[#F3ECDD]">
                   <img
                     src={item.image}
-                    alt={item.name}
+                    alt={item.config}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>
-                {/* Clean title and action below image */}
-                <div className="p-5 bg-[#FFFDE8] flex items-center justify-between gap-3">
-                  <h3 className="font-serif text-xl font-medium text-[#2B2230] group-hover:text-[#664465] transition-colors">
-                    {item.name}
-                  </h3>
-                  <div className="w-8 h-8 rounded-full bg-[#F3ECDD] text-[#664465] flex items-center justify-center shrink-0 group-hover:bg-[#664465] group-hover:text-white transition-colors">
-                    <ArrowRight className="w-3.5 h-3.5" />
+                <div className="p-5 bg-[#FFFDE8] flex flex-col flex-1 justify-between gap-2">
+                  <div>
+                    <h3 className="font-serif text-xl font-medium text-[#2B2230] group-hover:text-[#664465] transition-colors">
+                      {item.config}
+                    </h3>
+                    <p className="text-xs text-[#6B5F6B] mt-1">{item.scope}</p>
                   </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#664465] pt-2">
+                    Discuss Scope <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
               </motion.div>
             ))}
@@ -1183,56 +1076,48 @@ function HomePage() {
       </section>
 
       {/* =========================================================================
-          SECTION 07 - OUR TRUSTED PARTNERS (HARDWARE & MATERIALS STRIP)
+          2.6 WHY CHOOSE HUE & PIE
           ========================================================================= */}
-      <section className="py-14 sm:py-18 section-wrap" id="partners">
+      <section className="py-16 sm:py-24 section-wrap" id="why-us">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-xl mx-auto mb-9"
+          className="text-center max-w-2xl mx-auto mb-12 sm:mb-14"
         >
-          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#2B2230] mb-1.5">
-            Trusted Brands We Use
-          </h2>
-          <p className="text-xs sm:text-sm text-[#6B5F6B]">
-            Collaborations that bring enduring quality and engineering to every space.
+          <span className="eyebrow block mb-2">Our Service Approach</span>
+          <h2 className="section-title text-[#2B2230] mb-2">Why Choose Hue &amp; Pie</h2>
+          <p className="text-base sm:text-lg text-[#6B5F6B]">
+            Connected architectural disciplines, personalised guidance, and direct consultation.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
-          {trustedPartners.map((partner, idx) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {whyChoosePillars.map((item, idx) => (
             <motion.div
-              key={partner.name}
-              initial={{ opacity: 0, y: 15 }}
+              key={item.title}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
-              whileHover={{ y: -3 }}
-              className="p-3.5 rounded-xl bg-[#FFFDE8] border border-[#E3D9C6] text-center shadow-xs hover:border-[#664465] transition-colors flex flex-col items-center justify-center gap-2 min-h-[80px]"
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              whileHover={{ y: -4 }}
+              className="p-6 sm:p-7 rounded-[24px] bg-[#F3ECDD]/45 border border-[#E3D9C6] shadow-2xs hover:border-[#664465] hover:bg-[#FFFDE8] hover:shadow-lg transition-all"
             >
-              <img
-                src={partner.logo}
-                alt={partner.name}
-                loading="lazy"
-                className="h-9 w-auto max-w-[110px] object-contain mx-auto transition-all duration-300"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).style.display = "none";
-                  const next = e.currentTarget.nextElementSibling as HTMLElement | null;
-                  if (next) next.style.display = "block";
-                }}
-              />
-              <span className="font-serif text-sm font-medium text-[#2B2230] hidden">
-                {partner.name}
-              </span>
+              <div className="w-11 h-11 rounded-2xl bg-[#664465]/10 text-[#664465] flex items-center justify-center mb-4">
+                <item.icon className="w-5 h-5" />
+              </div>
+              <h3 className="font-serif text-xl font-medium text-[#2B2230] mb-2">
+                {item.title}
+              </h3>
+              <p className="text-sm text-[#6B5F6B] leading-relaxed">{item.desc}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 08 - GET A FREE ESTIMATE FOR YOUR HOME INTERIORS
+          ESTIMATE YOUR HOME COST (PRICE CALCULATOR)
           ========================================================================= */}
       <section className="py-16 sm:py-24 bg-[#664465] text-[#FFFDE8]" id="estimate">
         <div className="section-wrap">
@@ -1243,11 +1128,14 @@ function HomePage() {
             transition={{ duration: 0.6 }}
             className="text-center max-w-2xl mx-auto mb-12"
           >
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A97A] block mb-2">
+              Price Calculator
+            </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#FFFDE8] mb-2">
               Estimate Your Home Cost
             </h2>
             <p className="text-sm sm:text-base text-[#FFFDE8]/85">
-              Calculate the approximate cost of your interiors with verified itemized rates.
+              Calculate the approximate cost of your interiors based on your rooms and design scope.
             </p>
           </motion.div>
 
@@ -1256,19 +1144,22 @@ function HomePage() {
               {
                 icon: Home,
                 title: "Full Home",
+                service: "Complete Home Interiors",
                 desc: "Complete living, dining, modular kitchen, and bedrooms tailored to your floor plan.",
                 action: "Calculate Full Home",
               },
               {
                 icon: Layout,
                 title: "Kitchen",
-                desc: "L-shaped, Parallel, or Island layouts with German tandem boxes and anti-fingerprint finishes.",
+                service: "Modular Kitchens",
+                desc: "L-shaped, Parallel, or Island layouts tailored to your cabinetry finishes and workflow.",
                 action: "Calculate Kitchen",
               },
               {
                 icon: Layers,
                 title: "Wardrobes",
-                desc: "Floor-to-ceiling sliding or swing wardrobes with custom drawer inserts and sensor lighting.",
+                service: "Wardrobes & Storage",
+                desc: "Floor-to-ceiling sliding or swing wardrobes with custom storage and finish options.",
                 action: "Calculate Wardrobe",
               },
             ].map((item, idx) => (
@@ -1292,7 +1183,7 @@ function HomePage() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => handleOpenConsultation(item.title)}
+                  onClick={() => handleOpenConsultation(item.service, item.action)}
                   className="btn-cream w-full justify-center text-sm py-3 cursor-pointer"
                 >
                   <span>{item.action}</span>
@@ -1305,55 +1196,41 @@ function HomePage() {
       </section>
 
       {/* =========================================================================
-          SECTION 09 - YOUR HOME INTERIOR JOURNEY (ANIMATED CONNECTED TIMELINE)
+          2.5 HOW IT WORKS — 7-Step Customer Journey
           ========================================================================= */}
-      <section className="py-14 sm:py-24 section-wrap" id="process">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-2xl mx-auto mb-14 sm:mb-20"
-        >
-          <span className="eyebrow block mb-2">Simple &amp; Clear</span>
-          <h2 className="section-title text-[#2B2230] mb-2">
-            How We Work
-          </h2>
-          <p className="text-base sm:text-lg text-[#6B5F6B]">
-            From initial design consultation to final handover in four structured stages.
-          </p>
-        </motion.div>
+      <section className="py-16 sm:py-24 bg-[#F3ECDD]/45 border-y border-[#E3D9C6]" id="process">
+        <div className="section-wrap">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
+          >
+            <span className="eyebrow block mb-2">Simple &amp; Structured</span>
+            <h2 className="section-title text-[#2B2230] mb-2">How It Works</h2>
+            <p className="text-base sm:text-lg text-[#6B5F6B]">
+              From discovering designs across our studios to arranging a site visit and receiving your quotation.
+            </p>
+          </motion.div>
 
-        {/* Connected Animated Journey Grid */}
-        <div className="relative">
-          {/* Subtle connecting track line on desktop */}
-          <div className="hidden lg:block absolute top-7 left-12 right-12 h-[2px] bg-gradient-to-r from-[#664465]/15 via-[#C9A97A] to-[#664465]/15 z-0" />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 relative z-10">
-            {journeySteps.map((step, idx) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {howItWorksSteps.map((step, idx) => (
               <motion.div
                 key={step.number}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
-                whileHover={{ y: -6 }}
-                className="p-7 rounded-[26px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs hover:border-[#664465] hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="p-6 rounded-[24px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs hover:border-[#664465] transition-all flex flex-col"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    {/* Glowing Milestone Step Node */}
-                    <div className="w-12 h-12 rounded-2xl bg-[#664465] text-[#FFFDE8] flex items-center justify-center font-serif text-xl font-bold shadow-md border-2 border-[#C9A97A]">
-                      {step.number}
-                    </div>
-                  </div>
-
-                  <h3 className="font-serif text-xl font-medium text-[#2B2230] mb-2.5">
-                    {step.title}
-                  </h3>
-                  <span className="text-sm text-[#664465] font-medium block mb-2">{step.phase}</span>
-                  <p className="text-sm text-[#2B2230] leading-relaxed font-normal">{step.desc}</p>
+                <div className="w-11 h-11 rounded-2xl bg-[#664465] text-[#FFFDE8] flex items-center justify-center font-serif text-lg font-bold shadow-sm border border-[#C9A97A] mb-4">
+                  {step.number}
                 </div>
+                <h3 className="font-serif text-xl font-medium text-[#2B2230] mb-2">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-[#6B5F6B] leading-relaxed">{step.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -1361,33 +1238,69 @@ function HomePage() {
       </section>
 
       {/* =========================================================================
-          SECTION 10 - REAL TRANSFORMATIONS (BEFORE & AFTER SLIDER)
+          STYLE DIRECTIONS + BEFORE & AFTER VISUAL SHOWCASE
           ========================================================================= */}
-      <section
-        className="py-16 sm:py-24 bg-[#F3ECDD]/40 border-y border-[#E3D9C6]"
-        id="transformations"
-      >
-        <div className="section-wrap">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9"
-          >
+      <section className="py-16 sm:py-24 section-wrap" id="styles">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto mb-10 sm:mb-14"
+        >
+          <h2 className="section-title text-[#2B2230] mb-2">Design Style Directions</h2>
+          <p className="text-base sm:text-lg text-[#6B5F6B]">
+            Explore interior directions that harmonize across walls, ceilings, flooring, and mirrors.
+          </p>
+        </motion.div>
+
+        <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 gap-5 px-1 -mx-1 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 sm:overflow-visible sm:pb-0 mb-16">
+          {interiorStyles.map((item, idx) => (
+            <motion.div
+              key={item.name}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: idx * 0.07 }}
+              whileHover={{ y: -5 }}
+              onClick={() => handleOpenConsultation("Complete Home Interiors", item.name)}
+              className="shrink-0 w-[80vw] max-w-[320px] snap-center sm:w-auto sm:max-w-none group cursor-pointer rounded-[24px] overflow-hidden bg-[#FFFDE8] border border-[#E3D9C6] shadow-xs hover:shadow-xl hover:border-[#664465] transition-all flex flex-col"
+            >
+              <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#F3ECDD]">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              <div className="p-5 bg-[#FFFDE8] flex items-center justify-between gap-3">
+                <h3 className="font-serif text-xl font-medium text-[#2B2230] group-hover:text-[#664465] transition-colors">
+                  {item.name}
+                </h3>
+                <div className="w-8 h-8 rounded-full bg-[#F3ECDD] text-[#664465] flex items-center justify-center shrink-0 group-hover:bg-[#664465] group-hover:text-white transition-colors">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Before & After Concept Comparison */}
+        <div id="transformations">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="eyebrow block mb-1">See the Difference</span>
-              <h2 className="section-title text-[#2B2230] mb-2">Before &amp; After</h2>
-              <p className="text-base sm:text-lg text-[#6B5F6B]">
-                Drag the slider to see how bare rooms transform into curated living spaces.
+              <span className="eyebrow block mb-1">Visual Comparison</span>
+              <h2 className="section-title text-[#2B2230] mb-1">Before &amp; After Perspectives</h2>
+              <p className="text-sm sm:text-base text-[#6B5F6B]">
+                Drag the handle to compare architectural styling options.
               </p>
             </div>
-
             <div className="flex flex-wrap gap-2">
               {[
-                { id: 0, label: "Living Room" },
-                { id: 1, label: "Modular Kitchen" },
-                { id: 2, label: "Wardrobe Suite" },
+                { id: 0, label: "Living Space" },
+                { id: 1, label: "Kitchen & Surfaces" },
+                { id: 2, label: "Bedroom & Dressing" },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -1399,37 +1312,37 @@ function HomePage() {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          <div className="p-4 sm:p-6 rounded-[26px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-sm">
+          <div className="p-4 sm:p-6 rounded-[26px] bg-[#F3ECDD]/40 border border-[#E3D9C6] shadow-xs">
             {activeTransformationTab === 0 && (
               <BeforeAfterSlider
                 beforeImage={livingRoomImage}
                 afterImage={livingLuxuryImage}
-                title="Living & Dining Pavilion • 380 Sq.Ft"
-                description="Builder bare-shell transformed with acoustic walnut fluting, concealed LED cove lighting, and curved credenza."
-                beforeLabel="Before • Builder Bare Shell"
-                afterLabel="After • Hue & Pie Curated"
+                title="Living & Seating Zone"
+                description="Layered ceiling illumination paired with warm wall finishes and upholstery."
+                beforeLabel="Warm Neutral Interior"
+                afterLabel="Layered Lighting Layout"
               />
             )}
             {activeTransformationTab === 1 && (
               <BeforeAfterSlider
                 beforeImage={kitchenImage}
                 afterImage={materialsImage}
-                title="Modular Kitchen • 140 Sq.Ft"
-                description="Cold granite kitchen upgraded with ergonomic BWR cabinetry, quartz backsplash, and Blum lift-up systems."
-                beforeLabel="Before • Builder Slab"
-                afterLabel="After • Modular Architecture"
+                title="Kitchen & Material Finishes"
+                description="Coordinating cabinetry surfaces with curated stone, laminate, and brass tones."
+                beforeLabel="Installed Kitchen View"
+                afterLabel="Coordinated Finish Palette"
               />
             )}
             {activeTransformationTab === 2 && (
               <BeforeAfterSlider
                 beforeImage={bedroomImage}
                 afterImage={wardrobeImage}
-                title="Master Suite Wardrobes • 200 Sq.Ft"
-                description="Standard niche transformed into floor-to-ceiling tinted glass wardrobes with motion sensor lighting."
-                beforeLabel="Before • Empty Wall Niche"
-                afterLabel="After • Walk-in Wardrobe Suite"
+                title="Bedroom & Wardrobe Corner"
+                description="Harmonizing restful bedroom textiles with structured storage and mirror reflections."
+                beforeLabel="Bedroom Sanctuary"
+                afterLabel="Dressing & Mirror Suite"
               />
             )}
           </div>
@@ -1437,99 +1350,27 @@ function HomePage() {
       </section>
 
       {/* =========================================================================
-          SECTION 11 - HAPPY CUSTOMERS (AUTO-SCROLLING REVIEWS MARQUEE)
+          FAQS
           ========================================================================= */}
-      <section className="py-16 sm:py-24 overflow-hidden" id="reviews">
-        <div className="section-wrap">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-2xl mx-auto mb-10 sm:mb-14"
-          >
-            <h2 className="section-title text-[#2B2230] mb-2">What Clients Say</h2>
-            <p className="text-base sm:text-lg text-[#6B5F6B]">
-              Authentic experiences from homeowners who trusted us with their dream interiors.
-            </p>
-          </motion.div>
-        </div>
-
-        {/* Infinite auto-scroll marquee */}
-        <div className="relative w-full">
-          {/* Left fade */}
-          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r from-[#FFFDE8] to-transparent" />
-          {/* Right fade */}
-          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l from-[#FFFDE8] to-transparent" />
-
-          <div className="flex gap-6 w-max animate-marquee hover:[animation-play-state:paused]">
-            {[...customerTestimonials, ...customerTestimonials, ...customerTestimonials].map((review, idx) => (
-              <div
-                key={idx}
-                className="w-[300px] sm:w-[360px] shrink-0 p-5 sm:p-7 rounded-[24px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  {/* Google-style verified badge */}
-                  <div className="flex items-center gap-2 mb-4">
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" aria-label="Google">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                    </svg>
-                    <span className="text-xs font-semibold text-[#5F6368]">Google Review</span>
-                    <span className="ml-auto text-xs text-[#FBBC05] font-bold tracking-tight">★★★★★</span>
-                  </div>
-                  <p className="text-sm sm:text-base text-[#2B2230] leading-relaxed mb-5">
-                    "{review.quote}"
-                  </p>
-                </div>
-
-                <div className="pt-3.5 border-t border-[#E3D9C6]">
-                  <span className="font-sans text-sm font-semibold text-[#2B2230] block">
-                    {review.author}
-                  </span>
-                  <span className="text-xs text-[#664465] font-medium block mt-0.5">
-                    {review.property}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 12 - FAQS (TWO-COLUMN EDITORIAL LAYOUT)
-          ========================================================================= */}
-      <section className="py-12 sm:py-24 bg-[#F3ECDD]/40 border-t border-[#E3D9C6]" id="faq">
+      <section className="py-14 sm:py-20 bg-[#F3ECDD]/40 border-t border-[#E3D9C6]" id="faq">
         <div className="section-wrap">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16 items-start">
-            {/* Left: heading */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="lg:sticky lg:top-28"
-            >
+            <div className="lg:sticky lg:top-28">
               <span className="eyebrow block mb-2">Got Questions?</span>
               <h2 className="font-serif text-2xl sm:text-[36px] font-normal text-[#2B2230] mb-3 leading-tight">
                 Common Questions
               </h2>
               <p className="text-sm sm:text-base text-[#6B5F6B] leading-relaxed">
-                Everything you need to know before starting your project.
+                Helpful answers about our services, site visits, and consultation workflow.
               </p>
-            </motion.div>
+            </div>
 
-            {/* Right: Accordion */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <Accordion type="single" collapsible className="divide-y divide-[#E3D9C6] border-y border-[#E3D9C6]">
+            <div>
+              <Accordion
+                type="single"
+                collapsible
+                className="divide-y divide-[#E3D9C6] border-y border-[#E3D9C6]"
+              >
                 {faqs.map((faq, idx) => (
                   <AccordionItem key={idx} value={`faq-${idx}`} className="border-b-0 group">
                     <AccordionTrigger className="text-base sm:text-xl font-medium text-[#2B2230] hover:text-[#664465] hover:no-underline py-4 sm:py-6 cursor-pointer text-left transition-colors leading-snug">
@@ -1541,161 +1382,294 @@ function HomePage() {
                   </AccordionItem>
                 ))}
               </Accordion>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Card Section - cream background with centered plum card */}
-      <section className="py-16 sm:py-20 bg-[#F3ECDD]/50 border-t border-[#E3D9C6]" id="contact">
-        <div className="section-wrap max-w-2xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-[#664465] text-[#FFFDE8] rounded-[32px] px-8 py-12 sm:px-14 sm:py-16 text-center shadow-2xl"
-          >
-            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#FFFDE8] mb-3">
-              Start Your Home Journey
-            </h2>
-            <p className="text-sm sm:text-base text-[#FFFDE8]/85 mb-8 max-w-md mx-auto">
-              Book a free design session with our senior architects in Bangalore, Hyderabad, or Mumbai.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => handleOpenConsultation()}
-                className="btn-cream w-full sm:w-auto text-sm py-3 px-8 cursor-pointer shadow-lg"
-              >
-                <span>Book Free Consultation</span>
-                <ArrowUpRight size={16} />
-              </button>
-              <a
-                href="tel:+918639191907"
-                className="btn-outline-light w-full sm:w-auto text-sm py-3 px-6"
-              >
-                <Phone size={15} />
-                <span>Call +91 86391 91907</span>
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      {/* =========================================================================
+          2.7 FINAL ENQUIRY SECTION — Full SMTP Consultation Form + Studio Contact
+          ========================================================================= */}
+      <section className="py-16 sm:py-24 bg-[#F3ECDD]/65 border-t border-[#E3D9C6]" id="contact">
+        <div className="section-wrap">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Info Card */}
+            <div className="lg:col-span-5 bg-[#664465] text-[#FFFDE8] rounded-[30px] p-7 sm:p-10 shadow-xl space-y-6">
+              <div>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C9A97A] block mb-2">
+                  Get in Touch
+                </span>
+                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#FFFDE8] leading-tight mb-3">
+                  Discuss Your Project With Hue &amp; Pie
+                </h2>
+                <p className="text-sm sm:text-base text-[#FFFDE8]/80 leading-relaxed">
+                  Share your requirements and preferred site visit schedule. Our team responds
+                  directly from our Hyderabad studio.
+                </p>
+              </div>
 
-      {/* Footer - plum background */}
-      <footer className="bg-[#664465] text-[#FFFDE8] py-14 border-t border-[#FFFDE8]/10">
-        <div className="section-wrap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
-          <div>
-            <div className="wordmark mb-3">
-              <span className="wordmark-name text-[#FFFDE8] tracking-tight">
-                Hue &amp; Pie
-              </span>
-              <span className="wordmark-tagline">Interiors, Your Way.</span>
-            </div>
-            <p className="text-sm text-[#FFFDE8]/75 leading-relaxed">
-              Bespoke residential home interiors delivered with 45-day move-in assurance, 10-year
-              marine ply warranty, and genuine craftsmanship.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-[#C9A97A] mb-3">
-              Design Studios
-            </h4>
-            <p className="text-sm text-[#FFFDE8]/80 space-y-1">
-              <span className="block font-semibold text-[#FFFDE8]">Bangalore:</span> 100 Feet Rd,
-              Indiranagar
-              <span className="block font-semibold text-[#FFFDE8] mt-2">Hyderabad:</span> Road No.
-              36, Jubilee Hills
-              <span className="block font-semibold text-[#FFFDE8] mt-2">Mumbai:</span> Linking
-              Road, Bandra West
-            </p>
-          </div>
-
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-[#C9A97A] mb-3">
-              Quick Links
-            </h4>
-            <ul className="text-sm text-[#FFFDE8]/80 space-y-1.5">
-              <li>
-                <a href="#wall-revamp-feature" className="hover:text-[#C9A97A] font-semibold text-[#C9A97A] transition-colors flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Wall Revamp &amp; Paneling</span>
-                </a>
-              </li>
-              <li>
-                <a href="/about" className="hover:text-[#C9A97A] font-semibold text-[#C9A97A] transition-colors">
-                  The Practice (Corporate Profile)
-                </a>
-              </li>
-              <li>
-                <a href="#why-us" className="hover:text-[#C9A97A] transition-colors">
-                  Why Choose Us
-                </a>
-              </li>
-              <li>
-                <a href="#budgets" className="hover:text-[#C9A97A] transition-colors">
-                  Homes by Budget
-                </a>
-              </li>
-              <li>
-                <a href="#offerings" className="hover:text-[#C9A97A] transition-colors">
-                  Interiors Offering
-                </a>
-              </li>
-              <li>
-                <a href="#projects" className="hover:text-[#C9A97A] transition-colors">
-                  Recent Projects
-                </a>
-              </li>
-              <li>
-                <a href="#transformations" className="hover:text-[#C9A97A] transition-colors">
-                  Before &amp; After Proof
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-[#C9A97A] mb-3">
-              Direct Contact
-            </h4>
-            <p className="text-sm text-[#FFFDE8]/80 space-y-2">
-              <span className="block">
-                Phone:{" "}
-                <a href="tel:+918639191907" className="hover:text-[#C9A97A] transition-colors">
-                  +91 86391 91907
-                </a>
-              </span>
-              <span className="block">
-                Email:{" "}
+              <div className="space-y-4 pt-4 border-t border-[#FFFDE8]/15 text-sm">
                 <a
-                  href="mailto:praveengorla150@gmail.com"
-                  className="hover:text-[#C9A97A] transition-colors break-all"
+                  href={HUE_PIE_CONTACT.telHref}
+                  className="flex items-center gap-3 hover:text-[#C9A97A] transition-colors"
                 >
-                  praveengorla150@gmail.com
+                  <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4 text-[#C9A97A]" />
+                  </span>
+                  <div>
+                    <span className="text-[11px] uppercase tracking-wider text-[#FFFDE8]/65 block">
+                      Phone / WhatsApp
+                    </span>
+                    <span className="font-medium">{HUE_PIE_CONTACT.phoneDisplay}</span>
+                  </div>
                 </a>
-              </span>
-              <span className="block leading-relaxed">
-                302N, Sai Sadan Apartments, Siddharth Nagar, SR Nagar, Hyderabad, Telangana 500038,
-                India
-              </span>
-              <span className="block text-[#C9A97A]">Mon - Sun: 10:00 AM - 8:00 PM</span>
-            </p>
+
+                <a
+                  href={HUE_PIE_CONTACT.mailtoHref()}
+                  className="flex items-center gap-3 hover:text-[#C9A97A] transition-colors"
+                >
+                  <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4 text-[#C9A97A]" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="text-[11px] uppercase tracking-wider text-[#FFFDE8]/65 block">
+                      Email
+                    </span>
+                    <span className="font-medium break-all">{HUE_PIE_CONTACT.email}</span>
+                  </div>
+                </a>
+
+                <div className="flex items-start gap-3">
+                  <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <MapPin className="w-4 h-4 text-[#C9A97A]" />
+                  </span>
+                  <div>
+                    <span className="text-[11px] uppercase tracking-wider text-[#FFFDE8]/65 block">
+                      Studio Address
+                    </span>
+                    <span className="leading-relaxed text-[#FFFDE8]/90 block">
+                      {HUE_PIE_CONTACT.address}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Full SMTP Consultation Form */}
+            <div className="lg:col-span-7 bg-[#FFFDE8] rounded-[30px] p-6 sm:p-10 border border-[#E3D9C6] shadow-xl">
+              {contactSuccess ? (
+                <div className="py-12 text-center space-y-4">
+                  <div className="w-16 h-16 mx-auto rounded-full bg-[#EFE6EE] flex items-center justify-center text-[#664465]">
+                    <CheckCircle2 className="w-9 h-9" />
+                  </div>
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[#2B2230]">
+                    Consultation Request Received
+                  </h3>
+                  <p className="text-sm text-[#6B5F6B] max-w-md mx-auto leading-relaxed">
+                    Thank you, <strong>{contactForm.name}</strong>. Your enquiry for{" "}
+                    <strong>{contactForm.serviceVertical}</strong> has been dispatched via SMTP to{" "}
+                    <strong>{HUE_PIE_CONTACT.email}</strong>. Our team will contact you at{" "}
+                    <strong>{contactForm.phone}</strong>.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setContactSuccess(false);
+                      setContactForm({
+                        name: "",
+                        phone: "",
+                        email: "",
+                        serviceVertical: "Wall Design",
+                        location: "",
+                        requirements: "",
+                        preferredVisitDetails: "Site Visit Requested — Flexible Dates",
+                      });
+                    }}
+                    className="btn-secondary px-6 py-2.5 text-xs"
+                  >
+                    Submit Another Request
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleContactFormSubmit} className="space-y-4">
+                  <div className="mb-2">
+                    <h3 className="font-serif text-2xl text-[#2B2230]">Request a Consultation</h3>
+                    <p className="text-xs sm:text-sm text-[#6B5F6B] mt-1">
+                      Complete the form below to send your brief directly to our team.
+                    </p>
+                  </div>
+
+                  {contactError && (
+                    <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-xs space-y-2">
+                      <div className="flex items-start gap-2 font-semibold">
+                        <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                        <span>{contactError}</span>
+                      </div>
+                      <div className="flex flex-wrap gap-2 pl-6">
+                        <a
+                          href={HUE_PIE_CONTACT.whatsappHref(
+                            `Hi Hue & Pie, Consultation request from ${contactForm.name} (${contactForm.phone}) for ${contactForm.serviceVertical} at ${contactForm.location || "my location"}: ${contactForm.requirements}`,
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#25D366] text-white font-semibold"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5" /> Send via WhatsApp
+                        </a>
+                        <a
+                          href={HUE_PIE_CONTACT.mailtoHref(
+                            `Consultation Request - ${contactForm.serviceVertical}`,
+                          )}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#664465] text-white font-semibold"
+                        >
+                          <Mail className="w-3.5 h-3.5" /> Email Directly
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium uppercase tracking-wider text-[#6B5F6B]">
+                        Name <span className="text-[#A9745B]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Your full name"
+                        value={contactForm.name}
+                        onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-[16px] border border-[#E3D9C6] bg-white text-sm text-[#2B2230] focus:outline-none focus:ring-2 focus:ring-[#664465]/40"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium uppercase tracking-wider text-[#6B5F6B]">
+                        Phone Number <span className="text-[#A9745B]">*</span>
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="+91 98765 43210"
+                        value={contactForm.phone}
+                        onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-[16px] border border-[#E3D9C6] bg-white text-sm text-[#2B2230] focus:outline-none focus:ring-2 focus:ring-[#664465]/40"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium uppercase tracking-wider text-[#6B5F6B]">
+                        Service Category
+                      </label>
+                      <select
+                        value={contactForm.serviceVertical}
+                        onChange={(e) =>
+                          setContactForm({ ...contactForm, serviceVertical: e.target.value })
+                        }
+                        className="w-full px-4 py-2.5 rounded-[16px] border border-[#E3D9C6] bg-white text-sm text-[#2B2230] focus:outline-none focus:ring-2 focus:ring-[#664465]/40"
+                      >
+                        {[...SERVICE_VERTICAL_OPTIONS, "Complete Home Interiors"].map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium uppercase tracking-wider text-[#6B5F6B]">
+                        Project Location
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Area / City (e.g. SR Nagar, Hyderabad)"
+                        value={contactForm.location}
+                        onChange={(e) =>
+                          setContactForm({ ...contactForm, location: e.target.value })
+                        }
+                        className="w-full px-4 py-2.5 rounded-[16px] border border-[#E3D9C6] bg-white text-sm text-[#2B2230] focus:outline-none focus:ring-2 focus:ring-[#664465]/40"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium uppercase tracking-wider text-[#6B5F6B]">
+                        Email (Optional, for confirmation)
+                      </label>
+                      <input
+                        type="email"
+                        placeholder="you@example.com"
+                        value={contactForm.email}
+                        onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-[16px] border border-[#E3D9C6] bg-white text-sm text-[#2B2230] focus:outline-none focus:ring-2 focus:ring-[#664465]/40"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium uppercase tracking-wider text-[#6B5F6B]">
+                        Preferred Site Visit / Consultation Details
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Weekdays after 4 PM / Site visit this weekend"
+                        value={contactForm.preferredVisitDetails}
+                        onChange={(e) =>
+                          setContactForm({
+                            ...contactForm,
+                            preferredVisitDetails: e.target.value,
+                          })
+                        }
+                        className="w-full px-4 py-2.5 rounded-[16px] border border-[#E3D9C6] bg-white text-sm text-[#2B2230] focus:outline-none focus:ring-2 focus:ring-[#664465]/40"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium uppercase tracking-wider text-[#6B5F6B]">
+                      Project Description
+                    </label>
+                    <textarea
+                      rows={3}
+                      placeholder="Describe the rooms, surfaces, finishes, or design ideas you would like to discuss..."
+                      value={contactForm.requirements}
+                      onChange={(e) =>
+                        setContactForm({ ...contactForm, requirements: e.target.value })
+                      }
+                      className="w-full px-4 py-2.5 rounded-[16px] border border-[#E3D9C6] bg-white text-sm text-[#2B2230] focus:outline-none focus:ring-2 focus:ring-[#664465]/40"
+                    />
+                  </div>
+
+                  <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <span className="text-[11px] text-[#6B5F6B]">
+                      Delivered directly via SMTP to {HUE_PIE_CONTACT.email}.
+                    </span>
+                    <button
+                      type="submit"
+                      disabled={contactSubmitting}
+                      className="btn-primary w-full sm:w-auto px-8 py-3 text-xs sm:text-sm disabled:opacity-60"
+                    >
+                      {contactSubmitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Sending Request...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Request a Consultation</span>
+                          <Send className="w-3.5 h-3.5" />
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
         </div>
+      </section>
 
-        <div className="section-wrap pt-6 border-t border-[#FFFDE8]/10 flex flex-col sm:flex-row items-center justify-between text-sm text-[#FFFDE8]/70 gap-2">
-          <span>
-            &copy; {new Date().getFullYear()} Hue &amp; Pie Interiors Private Limited. All rights
-            reserved.
-          </span>
-          <span>Interiors, Your Way.</span>
-        </div>
-      </footer>
+      <SiteFooter />
 
-      {/* Global Modals */}
       <ConsultationDialog
         open={consultationOpen}
         onOpenChange={setConsultationOpen}
@@ -1703,28 +1677,16 @@ function HomePage() {
         defaultStyle={consultationStyle}
       />
 
-      <ProjectDetailsModal
-        project={selectedProject}
-        open={projectModalOpen}
-        onOpenChange={setProjectModalOpen}
-        onEnquire={(projName) => handleOpenConsultation(projName)}
-      />
-
-      {/* Floating Right Side - WhatsApp, Call, and Scroll to Top stacked */}
+      {/* Floating WhatsApp, Call & Scroll to Top */}
       <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col gap-2.5 sm:gap-3 items-end">
-        {/* WhatsApp Button */}
         <a
-          href="https://wa.me/918639191907?text=Hi%20Hue%20%26%20Pie%2C%20I%20would%20like%20to%20know%20more%20about%20your%20interior%20design%20services"
+          href={HUE_PIE_CONTACT.whatsappHref()}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
           className="group relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#25D366] text-white shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 ring-4 ring-[#25D366]/20 hover:ring-[#25D366]/40 cursor-pointer"
         >
-          <svg
-            className="w-5 h-5 sm:w-6 sm:h-6 fill-white"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
+          <svg className="w-5 h-5 sm:w-6 sm:h-6 fill-white" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
           </svg>
           <span className="absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-[#2B2230] text-[#FFFDE8] text-xs font-medium shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap hidden sm:inline-block">
@@ -1732,19 +1694,17 @@ function HomePage() {
           </span>
         </a>
 
-        {/* Call Button */}
         <a
-          href="tel:+918639191907"
-          aria-label="Call +91 86391 91907"
+          href={HUE_PIE_CONTACT.telHref}
+          aria-label={`Call ${HUE_PIE_CONTACT.phoneDisplay}`}
           className="group relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#664465] text-[#FFFDE8] border border-[#C9A97A]/40 shadow-xl hover:bg-[#4F3150] hover:scale-105 active:scale-95 transition-all duration-300 ring-4 ring-[#664465]/20 hover:ring-[#664465]/40 cursor-pointer"
         >
           <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-[#C9A97A]" />
           <span className="absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-[#2B2230] text-[#FFFDE8] text-xs font-medium shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap hidden sm:inline-block">
-            Call +91 86391 91907
+            Call {HUE_PIE_CONTACT.phoneDisplay}
           </span>
         </a>
 
-        {/* Scroll to Top Button */}
         <AnimatePresence>
           {showScrollTop && (
             <motion.button

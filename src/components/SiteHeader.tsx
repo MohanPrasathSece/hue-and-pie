@@ -1,7 +1,17 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Phone, ArrowUpRight, Menu, X, MessageSquare } from "lucide-react";
+import {
+  Phone,
+  ArrowUpRight,
+  Menu,
+  X,
+  MessageSquare,
+  ChevronDown,
+  ExternalLink,
+} from "lucide-react";
+import { HUE_PIE_CONTACT } from "@/lib/contact-config";
+import { VERTICAL_LINKS } from "@/lib/ecosystem-config";
 
 interface SiteHeaderProps {
   onOpenConsultation?: (service?: string) => void;
@@ -10,32 +20,32 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
-  // Determine active page from prop or pathname
   const pathname = location?.pathname || "";
-  const current =
-    activePage ||
-    (pathname === "/about"
-      ? "about"
-      : "home");
+  const current = activePage || (pathname === "/about" ? "about" : "home");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -43,6 +53,7 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
 
   const handleCtaClick = () => {
     setMobileMenuOpen(false);
+    setServicesOpen(false);
     if (onOpenConsultation) {
       onOpenConsultation();
     } else {
@@ -61,35 +72,39 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
         className={`site-header fixed top-0 left-0 right-0 z-50 text-white transition-all duration-300 ${
           scrolled
             ? "bg-[#664465]/95 backdrop-blur-md shadow-lg py-3 border-b border-[#FFFDE8]/10"
-            : "bg-[#664465]/80 backdrop-blur-sm py-4 border-b border-transparent"
+            : "bg-[#664465]/85 backdrop-blur-sm py-3.5 border-b border-transparent"
         }`}
         style={{ color: "#FFFFFF" }}
         role="banner"
       >
-        <div className="section-wrap flex items-center justify-between w-full">
-          {/* Brand Logo - Typographic Title Case with Tagline */}
+        <div className="section-wrap flex items-center justify-between w-full gap-4">
+          {/* Brand Logo */}
           <Link
             to="/"
-            className="wordmark group flex flex-col items-start"
+            className="site-nav-link wordmark group flex flex-col items-start shrink-0"
             aria-label="Hue & Pie - home"
             onClick={() => setMobileMenuOpen(false)}
           >
             <span
               className="font-serif text-2xl sm:text-[28px] font-normal tracking-tight text-[#FFFDE8] group-hover:text-[#C9A97A] transition-colors leading-none"
-              style={{ color: "#FFFDE8" }}
+              style={{ color: "#FFFDE8", WebkitTextFillColor: "#FFFDE8" }}
             >
               Hue &amp; Pie
             </span>
             <span
               className="text-[10px] tracking-[0.16em] uppercase text-[#C9A97A] font-medium mt-1"
-              style={{ color: "#C9A97A" }}
+              style={{ color: "#C9A97A", WebkitTextFillColor: "#C9A97A" }}
             >
               Interiors, Your Way.
             </span>
           </Link>
 
-          {/* Center Navigation Links (Desktop) - Pure Crisp White */}
-          <nav className="hidden lg:flex items-center gap-8" style={{ color: "#FFFFFF" }}>
+          {/* Center Navigation Links (Desktop) - Old Menus + Services 4-Option Dropdown */}
+          <nav
+            className="hidden lg:flex items-center gap-7"
+            aria-label="Primary Navigation"
+            style={{ color: "#FFFFFF" }}
+          >
             <Link
               to="/"
               className={`site-nav-link text-sm tracking-wide transition-colors py-1 ${
@@ -97,21 +112,70 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
                   ? "font-bold relative after:absolute after:bottom-[-4px] after:left-0 after:right-0 after:h-[2px] after:bg-white after:rounded-full"
                   : "font-medium"
               }`}
-              style={{ color: "#FFFFFF" }}
             >
-              <span className="site-nav-text text-white" style={{ color: "#FFFFFF" }}>
-                Home
-              </span>
+              <span className="site-nav-text">Home</span>
             </Link>
+
+            {/* Services Dropdown (4 Studio Options) */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                type="button"
+                aria-expanded={servicesOpen}
+                onClick={() => setServicesOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 text-sm tracking-wide font-medium py-1 text-white hover:text-[#FFFDE8] transition-colors cursor-pointer"
+                style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
+              >
+                <span>Services</span>
+                <ChevronDown
+                  size={15}
+                  className={`transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}
+                />
+              </button>
+
+              {servicesOpen && (
+                <div
+                  className="absolute left-0 top-full mt-3.5 w-80 rounded-[22px] bg-[#FFFDE8] text-[#2B2230] border border-[#E3D9C6] shadow-2xl p-2.5 z-50"
+                  style={{ boxShadow: "0 24px 48px -12px rgba(43, 34, 48, 0.28)" }}
+                  role="menu"
+                >
+                  {VERTICAL_LINKS.map((studio) => (
+                    <a
+                      key={studio.id}
+                      href={studio.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setServicesOpen(false)}
+                      className="services-dropdown-link flex items-start justify-between gap-2 px-3 py-2.5 rounded-[14px] hover:bg-[#EFE6EE] transition-colors group"
+                    >
+                      <div>
+                        <span
+                          className="font-serif text-sm font-semibold block group-hover:text-[#664465]"
+                          style={{ color: "#2B2230", WebkitTextFillColor: "#2B2230" }}
+                        >
+                          {studio.title}
+                        </span>
+                        <span
+                          className="text-[11px] block leading-snug mt-0.5"
+                          style={{ color: "#6B5F6B", WebkitTextFillColor: "#6B5F6B" }}
+                        >
+                          {studio.shortLabel}
+                        </span>
+                      </div>
+                      <ExternalLink
+                        size={14}
+                        className="text-[#664465] shrink-0 mt-1 opacity-75 group-hover:opacity-100"
+                      />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
 
             <a
               href="/#projects"
               className="site-nav-link text-sm tracking-wide font-medium transition-colors py-1"
-              style={{ color: "#FFFFFF" }}
             >
-              <span className="site-nav-text text-white" style={{ color: "#FFFFFF" }}>
-                Selected Works
-              </span>
+              <span className="site-nav-text">Selected Works</span>
             </a>
 
             <Link
@@ -121,39 +185,28 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
                   ? "font-bold relative after:absolute after:bottom-[-4px] after:left-0 after:right-0 after:h-[2px] after:bg-white after:rounded-full"
                   : "font-medium"
               }`}
-              style={{ color: "#FFFFFF" }}
             >
-              <span className="site-nav-text text-white" style={{ color: "#FFFFFF" }}>
-                The Practice
-              </span>
+              <span className="site-nav-text">The Practice</span>
             </Link>
 
             <a
               href="/#estimate"
               className="site-nav-link text-sm tracking-wide font-medium transition-colors py-1"
-              style={{ color: "#FFFFFF" }}
             >
-              <span className="site-nav-text text-white" style={{ color: "#FFFFFF" }}>
-                Price Calculator
-              </span>
+              <span className="site-nav-text">Price Calculator</span>
             </a>
           </nav>
 
           {/* Right Header Actions */}
-          <div className="flex items-center gap-2.5 sm:gap-4">
-            {/* Phone link (Desktop) */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <a
-              href="tel:+918639191907"
-              className="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 transition-all text-xs font-medium tracking-wide text-white"
-              style={{ color: "#FFFFFF" }}
+              href={HUE_PIE_CONTACT.telHref}
+              className="site-nav-link hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 transition-all text-xs font-medium tracking-wide text-white"
             >
               <Phone className="w-3.5 h-3.5 text-[#C59B4E]" />
-              <span className="site-nav-text text-white" style={{ color: "#FFFFFF" }}>
-                +91 86391 91907
-              </span>
+              <span className="site-nav-text">{HUE_PIE_CONTACT.phoneDisplay}</span>
             </a>
 
-            {/* Free Quote CTA Button - Hidden on Mobile, Shown on Desktop */}
             <button
               type="button"
               className="hidden sm:inline-flex btn-gold-cta px-4 sm:px-5 py-2.5 text-xs sm:text-sm whitespace-nowrap shadow-md hover:shadow-xl transition-all"
@@ -163,7 +216,6 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
               <ArrowUpRight size={15} className="shrink-0" />
             </button>
 
-            {/* Mobile Menu Button */}
             <button
               type="button"
               aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
@@ -218,12 +270,9 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
               </button>
             </div>
 
-            {/* Nav Links */}
-            <div className="py-6 flex flex-col gap-4">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">
-                Navigation
-              </span>
-              <nav className="flex flex-col gap-3">
+            {/* Nav Links + Services */}
+            <div className="py-5 flex flex-col gap-5">
+              <nav className="flex flex-col gap-2">
                 {[
                   { label: "Home", href: "/" },
                   { label: "Selected Works", href: "/#projects" },
@@ -234,25 +283,43 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
                     key={link.label}
                     initial={{ opacity: 0, x: -16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.22, delay: 0.04 + idx * 0.025 }}
+                    transition={{ duration: 0.2, delay: 0.03 + idx * 0.025 }}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="font-serif text-2xl transition-colors flex items-center justify-between group py-1.5 border-b border-white/10"
-                    style={{ color: "#FFFFFF" }}
+                    className="font-serif text-xl transition-colors flex items-center justify-between group py-2 border-b border-white/10"
+                    style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
                   >
-                    <span style={{ color: "#FFFFFF" }}>{link.label}</span>
-                    <ArrowUpRight
-                      size={18}
-                      className="opacity-75 group-hover:opacity-100 transition-opacity"
-                      style={{ color: "#FFFFFF" }}
-                    />
+                    <span>{link.label}</span>
+                    <ArrowUpRight size={17} />
                   </motion.a>
                 ))}
               </nav>
+
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9A97A] block mb-2.5">
+                  Services
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {VERTICAL_LINKS.map((studio) => (
+                    <a
+                      key={studio.id}
+                      href={studio.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 text-sm font-medium text-white"
+                      style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
+                    >
+                      <span>{studio.title}</span>
+                      <ExternalLink size={14} className="text-[#C9A97A]" />
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Drawer Bottom Actions */}
-            <div className="pt-5 border-t border-[#FFFDE8]/15 flex flex-col gap-3">
+            <div className="pt-4 border-t border-[#FFFDE8]/15 flex flex-col gap-3">
               <button
                 type="button"
                 className="btn-gold-cta w-full py-3.5 text-sm font-bold shadow-lg"
@@ -264,7 +331,7 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
 
               <div className="grid grid-cols-2 gap-3">
                 <a
-                  href="tel:+918639191907"
+                  href={HUE_PIE_CONTACT.telHref}
                   className="flex items-center justify-center gap-2 py-3 px-3 rounded-full border border-[#FFFDE8]/25 bg-[#FFFDE8]/10 text-[#FFFDE8] text-xs font-medium hover:bg-[#FFFDE8]/20 transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -273,7 +340,7 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
                 </a>
 
                 <a
-                  href="https://wa.me/918639191907?text=Hi%20Hue%20%26%20Pie%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services."
+                  href={HUE_PIE_CONTACT.whatsappHref()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 py-3 px-3 rounded-full border border-[#25D366]/40 bg-[#25D366]/15 text-[#FFFDE8] text-xs font-medium hover:bg-[#25D366]/25 transition-colors"
@@ -282,10 +349,6 @@ export function SiteHeader({ onOpenConsultation, activePage }: SiteHeaderProps) 
                   <MessageSquare className="w-4 h-4 text-[#25D366]" />
                   <span>WhatsApp</span>
                 </a>
-              </div>
-
-              <div className="text-center pt-1 text-[11px] text-[#FFFDE8]/60">
-                Bangalore &bull; Hyderabad &bull; Mumbai &bull; Pune &bull; Delhi NCR
               </div>
             </div>
           </motion.div>

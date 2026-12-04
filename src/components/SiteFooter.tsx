@@ -1,43 +1,79 @@
+import { Link } from "@tanstack/react-router";
+import { Mail, MapPin, Phone, ExternalLink } from "lucide-react";
+import { HUE_PIE_CONTACT } from "@/lib/contact-config";
+import { VERTICAL_LINKS } from "@/lib/ecosystem-config";
+
 export function SiteFooter() {
   return (
-    <footer className="bg-[#664465] text-[#FFFDE8] py-14 border-t border-[#FFFDE8]/10">
+    <footer className="bg-[#664465] text-[#FFFDE8] py-14 border-t border-[#FFFDE8]/10" id="footer">
       <div className="section-wrap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
         <div>
-          <div className="wordmark mb-3">
+          <div className="wordmark mb-3 items-start">
             <span className="wordmark-name text-[#FFFDE8] tracking-tight">Hue &amp; Pie</span>
             <span className="wordmark-tagline">Interiors, Your Way.</span>
           </div>
-          <p className="text-sm text-[#FFFDE8]/75 leading-relaxed">
-            Bespoke residential home interiors delivered with 45-day move-in assurance, 10-year
-            marine ply warranty, and genuine craftsmanship.
+          <p className="text-sm text-[#FFFDE8]/80 leading-relaxed">
+            Interior design and home-improvement solutions across architectural walls, ceilings,
+            flooring, mirrors, and bespoke furnishings.
           </p>
         </div>
 
         <div>
           <h4 className="text-sm font-bold uppercase tracking-wider text-[#C9A97A] mb-3">
-            Design Studios
+            Our Design Studios
           </h4>
-          <p className="text-sm text-[#FFFDE8]/80">
-            <span className="block font-semibold text-[#FFFDE8]">Bangalore:</span> 100 Feet Rd, Indiranagar
-            <span className="block font-semibold text-[#FFFDE8] mt-2">Hyderabad:</span> Road No. 36, Jubilee Hills
-            <span className="block font-semibold text-[#FFFDE8] mt-2">Mumbai:</span> Linking Road, Bandra West
-          </p>
+          <ul className="text-sm text-[#FFFDE8]/85 space-y-2">
+            {VERTICAL_LINKS.map((vertical) => (
+              <li key={vertical.id}>
+                <a
+                  href={vertical.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#C9A97A] transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span>{vertical.title}</span>
+                  <ExternalLink className="w-3 h-3 opacity-75" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div>
           <h4 className="text-sm font-bold uppercase tracking-wider text-[#C9A97A] mb-3">
             Quick Links
           </h4>
-          <ul className="text-sm text-[#FFFDE8]/80 space-y-1.5">
+          <ul className="text-sm text-[#FFFDE8]/85 space-y-2">
             <li>
-              <a href="/about" className="hover:text-[#C9A97A] font-semibold text-[#C9A97A] transition-colors">
-                About Hue &amp; Pie
+              <Link to="/" className="hover:text-[#C9A97A] transition-colors">
+                Home
+              </Link>
+            </li>
+            <li>
+              <a href="/#projects" className="hover:text-[#C9A97A] transition-colors">
+                Selected Works
               </a>
             </li>
-            <li><a href="/#why-us" className="hover:text-[#C9A97A] transition-colors">Why Choose Us</a></li>
-            <li><a href="/#budgets" className="hover:text-[#C9A97A] transition-colors">Homes by Budget</a></li>
-            <li><a href="/#offerings" className="hover:text-[#C9A97A] transition-colors">Interiors Offering</a></li>
-            <li><a href="/#projects" className="hover:text-[#C9A97A] transition-colors">Recent Projects</a></li>
+            <li>
+              <Link to="/about" className="hover:text-[#C9A97A] transition-colors">
+                The Practice
+              </Link>
+            </li>
+            <li>
+              <a href="/#estimate" className="hover:text-[#C9A97A] transition-colors">
+                Price Calculator
+              </a>
+            </li>
+            <li>
+              <a href="/#services" className="hover:text-[#C9A97A] transition-colors">
+                Our Design Services
+              </a>
+            </li>
+            <li>
+              <a href="/#contact" className="hover:text-[#C9A97A] transition-colors">
+                Request a Consultation
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -45,33 +81,31 @@ export function SiteFooter() {
           <h4 className="text-sm font-bold uppercase tracking-wider text-[#C9A97A] mb-3">
             Direct Contact
           </h4>
-          <p className="text-sm text-[#FFFDE8]/80 space-y-2">
-            <span className="block">
-              Phone:{" "}
-              <a href="tel:+918639191907" className="hover:text-[#C9A97A] transition-colors">
-                +91 86391 91907
-              </a>
-            </span>
-            <span className="block">
-              Email:{" "}
-              <a
-                href="mailto:praveengorla150@gmail.com"
-                className="hover:text-[#C9A97A] transition-colors break-all"
-              >
-                praveengorla150@gmail.com
-              </a>
-            </span>
-            <span className="block leading-relaxed">
-              302N, Sai Sadan Apartments, Siddharth Nagar, SR Nagar, Hyderabad, Telangana 500038,
-              India
-            </span>
-            <span className="block text-[#C9A97A]">Mon - Sun: 10:00 AM - 8:00 PM</span>
-          </p>
+          <div className="text-sm text-[#FFFDE8]/85 space-y-3">
+            <a
+              href={HUE_PIE_CONTACT.telHref}
+              className="flex items-center gap-2.5 hover:text-[#C9A97A] transition-colors"
+            >
+              <Phone className="w-4 h-4 text-[#C9A97A] shrink-0" />
+              <span>{HUE_PIE_CONTACT.phoneDisplay}</span>
+            </a>
+            <a
+              href={HUE_PIE_CONTACT.mailtoHref()}
+              className="flex items-center gap-2.5 hover:text-[#C9A97A] transition-colors break-all"
+            >
+              <Mail className="w-4 h-4 text-[#C9A97A] shrink-0" />
+              <span>{HUE_PIE_CONTACT.email}</span>
+            </a>
+            <div className="flex items-start gap-2.5">
+              <MapPin className="w-4 h-4 text-[#C9A97A] shrink-0 mt-1" />
+              <span className="leading-relaxed">{HUE_PIE_CONTACT.address}</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="section-wrap pt-6 border-t border-[#FFFDE8]/10 flex flex-col sm:flex-row items-center justify-between text-sm text-[#FFFDE8]/70 gap-2">
-        <span>&copy; {new Date().getFullYear()} Hue &amp; Pie Interiors Private Limited. All rights reserved.</span>
+      <div className="section-wrap pt-6 border-t border-[#FFFDE8]/10 flex flex-col sm:flex-row items-center justify-between text-sm text-[#FFFDE8]/75 gap-2">
+        <span>&copy; {new Date().getFullYear()} Hue &amp; Pie. All rights reserved.</span>
         <span>Interiors, Your Way.</span>
       </div>
     </footer>

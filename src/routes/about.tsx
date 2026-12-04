@@ -1,27 +1,27 @@
-import { useState, useEffect } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Menu, Phone, X, Check } from "lucide-react";
+import { useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Phone, Mail, MapPin, Check, ExternalLink } from "lucide-react";
 
 import livingLuxuryImage from "@/assets/hue-pie-living-luxury.jpg";
 import livingRoomImage from "@/assets/hue-pie-living-room.jpg";
 import bedroomImage from "@/assets/hue-pie-bedroom.jpg";
-import kitchenImage from "@/assets/hue-pie-kitchen.jpg";
-import materialsImage from "@/assets/hue-pie-materials.jpg";
 import scandinavianImage from "@/assets/hue-pie-scandinavian-warm.jpg";
 import wardrobeImage from "@/assets/hue-pie-wardrobe-suite.jpg";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ConsultationDialog } from "@/components/ConsultationDialog";
+import { HUE_PIE_CONTACT } from "@/lib/contact-config";
+import { VERTICAL_LINKS } from "@/lib/ecosystem-config";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Hue & Pie | The Practice" },
+      { title: "About Hue & Pie | Interior & Home-Improvement Solutions" },
       {
         name: "description",
         content:
-          "Hue & Pie is a full-service residential interior design practice delivering precision-built homes across Bangalore, Hyderabad, and Mumbai.",
+          "Hue & Pie brings together wall, ceiling, flooring, mirror, and furnishings design through personalised consultation and site-specific planning.",
       },
     ],
   }),
@@ -29,145 +29,159 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [consultationOpen, setConsultationOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
     <div className="bg-[#FFFDE8] text-[#2B2230] min-h-screen font-sans antialiased">
-
-      {/* Unified Site Header */}
       <SiteHeader activePage="about" onOpenConsultation={() => setConsultationOpen(true)} />
 
       <main>
-
-        {/* ── HERO  -  compact, text-led ── */}
-        <section className="relative overflow-hidden bg-[#664465]" style={{ minHeight: "55vh" }}>
-          <img src={livingLuxuryImage} alt="Hue & Pie interior" className="absolute inset-0 w-full h-full object-cover object-center opacity-40" style={{ transform: "translateZ(0)" }} />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(102,68,101,0.6) 0%, rgba(102,68,101,0.95) 100%)" }} />
+        {/* Hero */}
+        <section className="relative overflow-hidden bg-[#664465]" style={{ minHeight: "52vh" }}>
+          <img
+            src={livingLuxuryImage}
+            alt="Hue & Pie interior architectural space"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-40"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(102,68,101,0.6) 0%, rgba(102,68,101,0.95) 100%)",
+            }}
+          />
           <div className="relative section-wrap flex flex-col justify-end py-20 pt-36" style={{ zIndex: 2 }}>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-2xl">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A97A] block mb-4">Est. 2018 &middot; Bangalore &middot; Hyderabad &middot; Mumbai</span>
-              <h1 className="font-serif font-normal text-[#FFFDE8] leading-[1.1] tracking-tight mb-5" style={{ fontSize: "clamp(32px, 4.5vw, 60px)" }}>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              className="max-w-2xl"
+            >
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A97A] block mb-4">
+                Hue &amp; Pie &middot; Hyderabad, India
+              </span>
+              <h1
+                className="font-serif font-normal text-[#FFFDE8] leading-[1.1] tracking-tight mb-5"
+                style={{ fontSize: "clamp(32px, 4.5vw, 58px)" }}
+              >
                 About Hue &amp; Pie
               </h1>
-              <p className="text-base sm:text-xl text-[#FFFDE8]/80 leading-relaxed max-w-xl">
-                A full-service residential interior design practice. We plan, design, build, and hand over  -  in 45 days.
+              <p className="text-base sm:text-xl text-[#FFFDE8]/85 leading-relaxed max-w-xl">
+                An interior design and home-improvement solutions company uniting specialised design studios under one established brand.
               </p>
             </motion.div>
           </div>
         </section>
 
-        {/* ── WHO WE ARE ── */}
+        {/* Who We Are */}
         <section className="section-wrap py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-              <span className="eyebrow block mb-3">Who We Are</span>
-              <h2 className="section-title text-[#2B2230] mb-5">We are not a furniture store. We are a design practice.</h2>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
+              <span className="eyebrow block mb-3">Our Practice</span>
+              <h2 className="section-title text-[#2B2230] mb-5">
+                Coordinated interior solutions designed around your space.
+              </h2>
               <p className="text-base sm:text-lg text-[#6B5F6B] leading-relaxed mb-5">
-                Hue &amp; Pie was founded in 2018 with a single intent  -  to bring factory-grade precision to residential interiors in India. Before us, homeowners dealt with unpredictable carpenters, escalating costs, and timelines that stretched for months.
+                Rather than coordinating separate vendors for walls, ceilings, flooring, mirrors, and soft furnishings, Hue &amp; Pie brings specialist studios together with one consistent design approach.
               </p>
               <p className="text-base sm:text-lg text-[#6B5F6B] leading-relaxed">
-                We changed that by building a fully integrated practice: in-house design, a CNC production facility, and a site delivery team. Every project runs under one roof, one quote, and one written guarantee.
+                Every enquiry begins with understanding your space, reviewing curated design options, arranging a site visit, and providing a tailored quotation matched to your scope and budget.
               </p>
             </motion.div>
-            <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="rounded-[24px] overflow-hidden shadow-xl" style={{ aspectRatio: "4/3" }}>
-              <img src={livingRoomImage} alt="Hue & Pie living room project" className="w-full h-full object-cover" style={{ transform: "translateZ(0)" }} />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="rounded-[24px] overflow-hidden shadow-xl"
+              style={{ aspectRatio: "4/3" }}
+            >
+              <img
+                src={livingRoomImage}
+                alt="Hue & Pie interior design"
+                className="w-full h-full object-cover"
+              />
             </motion.div>
           </div>
         </section>
 
-        {/* ── NUMBERS ── */}
+        {/* Specialised Studios Strip */}
         <section className="bg-[#664465] py-14 sm:py-16">
           <div className="section-wrap">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#FFFDE8]/15 rounded-[20px] overflow-hidden border border-[#FFFDE8]/15">
-              {[
-                { n: "500+", label: "Homes Delivered" },
-                { n: "45", label: "Day Move-In Guarantee" },
-                { n: "10yr", label: "Structural Warranty" },
-                { n: "140+", label: "Quality Checks Per Project" },
-              ].map((s) => (
-                <div key={s.label} className="bg-[#664465] px-6 py-10 text-center">
-                  <span className="font-serif text-[40px] sm:text-[52px] font-bold text-[#C9A97A] block leading-none mb-3">{s.n}</span>
-                  <span className="text-sm text-[#FFFDE8]/70 font-medium block leading-snug">{s.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── WHAT WE BELIEVE ── */}
-        <section className="section-wrap py-16 sm:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-            <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="rounded-[24px] overflow-hidden shadow-xl order-2 lg:order-1" style={{ aspectRatio: "4/3" }}>
-              <img src={bedroomImage} alt="Hue & Pie bedroom design" className="w-full h-full object-cover" style={{ transform: "translateZ(0)" }} />
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="order-1 lg:order-2">
-              <span className="eyebrow block mb-3">What We Believe</span>
-              <h2 className="section-title text-[#2B2230] mb-5">Your home should cost exactly what we quoted.</h2>
-              <p className="text-base sm:text-lg text-[#6B5F6B] leading-relaxed mb-5">
-                The Indian home interiors industry has a trust problem. Budgets balloon. Timelines drift. Carpenters vanish mid-project. We built Hue &amp; Pie specifically to solve these failures.
-              </p>
-              <p className="text-base sm:text-lg text-[#6B5F6B] leading-relaxed">
-                We work on a fixed, itemised quote that is locked before production begins. We do not renegotiate mid-project. What you sign is what you pay  -  with every rupee accounted for in writing before a single panel is cut.
-              </p>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ── HOW WE WORK ── */}
-        <section className="bg-[#F3ECDD]/50 border-y border-[#E3D9C6] py-16 sm:py-20">
-          <div className="section-wrap">
-            <div className="max-w-xl mb-12">
-              <span className="eyebrow block mb-3">How We Work</span>
-              <h2 className="section-title text-[#2B2230] mb-4">From first call to final handover.</h2>
-              <p className="text-base sm:text-lg text-[#6B5F6B] leading-relaxed">
-                Every Hue &amp; Pie project follows the same four-stage process  -  no shortcuts, no skipped steps.
-              </p>
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A97A] block mb-2">
+                Connected Design Studios
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#FFFDE8] font-normal">
+                Our Four Specialised Studios
+              </h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {[
-                { n: "01", title: "Design Consultation", days: "Days 1  -  5", body: "Lifestyle audit, 2D floor plan review, and a transparent preliminary budget. No obligation, no pressure." },
-                { n: "02", title: "3D Design & Sign-Off", days: "Days 6  -  18", body: "Photorealistic 3D renders, physical material samples, and a final itemised quote  -  locked before production." },
-                { n: "03", title: "Factory Fabrication", days: "Days 19  -  38", body: "CNC precision-cut panels in our production facility, PUR edge sealing, and a 140-point pre-dispatch audit." },
-                { n: "04", title: "On-Site Installation", days: "Days 39  -  45", body: "10-day clean assembly at site, acoustic and load checks, deep cleaning, and 10-year warranty handover." },
-              ].map((step) => (
-                <motion.div key={step.n} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="p-6 rounded-[20px] bg-[#FFFDE8] border border-[#E3D9C6] shadow-sm">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="w-10 h-10 rounded-xl bg-[#664465] text-[#FFFDE8] font-serif font-bold text-base flex items-center justify-center shrink-0">{step.n}</span>
-                    <span className="text-xs text-[#664465] font-semibold">{step.days}</span>
+              {VERTICAL_LINKS.map((v) => (
+                <a
+                  key={v.id}
+                  href={v.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-6 rounded-[22px] bg-[#FFFDE8] text-[#2B2230] border border-[#E3D9C6] hover:border-[#C9A97A] transition-all flex flex-col justify-between gap-4 shadow-md hover:-translate-y-1"
+                >
+                  <div>
+                    <h3 className="font-serif text-xl font-medium text-[#2B2230] mb-1.5">
+                      {v.title}
+                    </h3>
+                    <p className="text-xs text-[#6B5F6B] leading-relaxed">{v.shortLabel}</p>
                   </div>
-                  <h3 className="font-serif text-xl font-normal text-[#2B2230] mb-2">{step.title}</h3>
-                  <p className="text-base text-[#6B5F6B] leading-relaxed">{step.body}</p>
-                </motion.div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#664465]">
+                    <span>{v.buttonLabel}</span>
+                    <ExternalLink size={13} />
+                  </span>
+                </a>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── WHAT MAKES US DIFFERENT ── */}
+        {/* Our Approach */}
         <section className="section-wrap py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-              <span className="eyebrow block mb-3">What Makes Us Different</span>
-              <h2 className="section-title text-[#2B2230] mb-5">Built differently, delivered differently.</h2>
-              <p className="text-base sm:text-lg text-[#6B5F6B] leading-relaxed mb-8">
-                Most interior companies outsource fabrication to local carpenters. We do not. We own the production, control the quality, and take responsibility for every millimetre of your home.
-              </p>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="rounded-[24px] overflow-hidden shadow-xl order-2 lg:order-1"
+              style={{ aspectRatio: "4/3" }}
+            >
+              <img
+                src={bedroomImage}
+                alt="Hue & Pie bedroom interior design"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="order-1 lg:order-2"
+            >
+              <span className="eyebrow block mb-3">Why Choose Hue &amp; Pie</span>
+              <h2 className="section-title text-[#2B2230] mb-5">
+                Personalised consultation from design discovery to site quotation.
+              </h2>
               <ul className="space-y-4">
                 {[
-                  "In-house CNC factory  -  no third-party fabricators",
-                  "100% BWR Marine Ply core with IS:710 certification",
-                  "Häfele & Hettich German hardware on every project",
-                  "Dedicated project coordinator from day one to handover",
-                  "Written 10-year warranty on all structural joinery",
-                  "Zero price escalation  -  fixed quotes before production",
+                  "Multiple interior solution categories under one company",
+                  "Personalised design assistance tailored to your home",
+                  "Professional project consultation before work begins",
+                  "Curated material and finish options for every room",
+                  "On-site visits and detailed requirement discussions",
+                  "Flexible solutions tailored to different budgets",
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-3">
                     <span className="w-5 h-5 rounded-full bg-[#664465]/10 text-[#664465] flex items-center justify-center shrink-0 mt-0.5">
@@ -178,120 +192,130 @@ function AboutPage() {
                 ))}
               </ul>
             </motion.div>
-            <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="rounded-[24px] overflow-hidden shadow-xl" style={{ aspectRatio: "4/3" }}>
-              <img src={kitchenImage} alt="Hue & Pie kitchen craftsmanship" className="w-full h-full object-cover" style={{ transform: "translateZ(0)" }} />
-            </motion.div>
           </div>
         </section>
 
-        {/* ── MATERIALS ── */}
+        {/* Studio Location */}
         <section className="bg-[#F3ECDD]/50 border-y border-[#E3D9C6] py-16 sm:py-20">
           <div className="section-wrap">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-              <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="rounded-[24px] overflow-hidden shadow-xl" style={{ aspectRatio: "4/3" }}>
-                <img src={materialsImage} alt="Premium material palette" className="w-full h-full object-cover" style={{ transform: "translateZ(0)" }} />
-              </motion.div>
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-                <span className="eyebrow block mb-3">Materials</span>
-                <h2 className="section-title text-[#2B2230] mb-5">We only use what we'd put in our own homes.</h2>
-                <p className="text-base sm:text-lg text-[#6B5F6B] leading-relaxed mb-5">
-                  Every material we specify has been tested for durability, finish, and safety. We do not use MDF cores or low-grade hinges regardless of budget tier  -  the structural materials stay the same across all our packages.
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7 }}
+              >
+                <span className="eyebrow block mb-3">Visit or Connect</span>
+                <h2 className="section-title text-[#2B2230] mb-5">
+                  Hyderabad Studio &amp; Direct Contact
+                </h2>
+                <p className="text-base sm:text-lg text-[#6B5F6B] leading-relaxed mb-8">
+                  Reach out directly by phone, email, or consultation request to discuss your wall, ceiling, flooring, mirror, or furnishings requirements.
                 </p>
-                <div className="grid grid-cols-2 gap-3 mt-6">
-                  {[
-                    { brand: "Häfele / Hettich", role: "German Hardware" },
-                    { brand: "Century Ply", role: "BWR Marine Ply Core" },
-                    { brand: "Blum", role: "Motion & Lift Systems" },
-                    { brand: "Merino / Greenlam", role: "Designer Laminates" },
-                    { brand: "Asian Paints", role: "Low-VOC Finishes" },
-                    { brand: "Saint-Gobain", role: "Glass & Mirrors" },
-                  ].map((m) => (
-                    <div key={m.brand} className="p-4 rounded-[14px] bg-[#FFFDE8] border border-[#E3D9C6]">
-                      <span className="font-serif text-base font-medium text-[#2B2230] block">{m.brand}</span>
-                      <span className="text-xs text-[#664465] font-semibold block mt-0.5">{m.role}</span>
+                <div className="space-y-4 bg-[#FFFDE8] p-6 rounded-[22px] border border-[#E3D9C6]">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-5 h-5 text-[#664465] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#664465] block mb-1">
+                        Studio Address
+                      </span>
+                      <span className="text-sm text-[#2B2230]">{HUE_PIE_CONTACT.address}</span>
                     </div>
-                  ))}
+                  </div>
+                  <div className="flex items-center gap-3 pt-3 border-t border-[#E3D9C6]">
+                    <Phone className="w-5 h-5 text-[#664465] shrink-0" />
+                    <a href={HUE_PIE_CONTACT.telHref} className="text-sm font-medium text-[#2B2230] hover:text-[#664465]">
+                      {HUE_PIE_CONTACT.phoneDisplay}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3 pt-3 border-t border-[#E3D9C6]">
+                    <Mail className="w-5 h-5 text-[#664465] shrink-0" />
+                    <a href={HUE_PIE_CONTACT.mailtoHref()} className="text-sm font-medium text-[#2B2230] hover:text-[#664465]">
+                      {HUE_PIE_CONTACT.email}
+                    </a>
+                  </div>
                 </div>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.97 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+                className="rounded-[24px] overflow-hidden shadow-xl"
+                style={{ aspectRatio: "4/3" }}
+              >
+                <img
+                  src={scandinavianImage}
+                  alt="Hue & Pie natural warm interior space"
+                  className="w-full h-full object-cover"
+                />
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* ── WHERE WE WORK ── */}
-        <section className="section-wrap py-16 sm:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-              <span className="eyebrow block mb-3">Where We Work</span>
-              <h2 className="section-title text-[#2B2230] mb-5">Three cities. One standard of quality.</h2>
-              <p className="text-base sm:text-lg text-[#6B5F6B] leading-relaxed mb-8">
-                We have dedicated design studios and site supervision teams in each city. When we take on a project in Hyderabad, the same design rigour, the same materials, and the same quality audit process applies  -  no outsourcing to local contractors.
-              </p>
-              <div className="space-y-4">
-                {[
-                  { city: "Bangalore", addr: "100 Feet Road, Indiranagar" },
-                  { city: "Hyderabad", addr: "Road No. 36, Jubilee Hills" },
-                  { city: "Mumbai", addr: "Linking Road, Bandra West" },
-                ].map((s) => (
-                  <div key={s.city} className="flex items-center justify-between py-4 border-b border-[#E3D9C6]">
-                    <span className="font-serif text-2xl text-[#2B2230] font-normal">{s.city}</span>
-                    <span className="text-sm text-[#6B5F6B]">{s.addr}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="rounded-[24px] overflow-hidden shadow-xl" style={{ aspectRatio: "4/3" }}>
-              <img src={scandinavianImage} alt="Hue & Pie scandinavian style interior" className="w-full h-full object-cover" style={{ transform: "translateZ(0)" }} />
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ── CTA CARD ── */}
-        <section className="section-wrap pb-20 sm:pb-28">
+        {/* CTA Card */}
+        <section className="section-wrap py-16 sm:py-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
             className="rounded-[32px] overflow-hidden relative"
-            style={{ minHeight: "360px" }}
+            style={{ minHeight: "340px" }}
           >
-            <img src={wardrobeImage} alt="Hue & Pie wardrobe" className="absolute inset-0 w-full h-full object-cover" style={{ transform: "translateZ(0)" }} />
-            <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(43,34,48,0.95) 0%, rgba(43,34,48,0.80) 50%, rgba(43,34,48,0.30) 100%)" }} />
-            <div className="relative p-10 sm:p-16 flex flex-col justify-center max-w-lg" style={{ zIndex: 2, minHeight: "360px" }}>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C9A97A] block mb-4">Ready to Start?</span>
+            <img
+              src={wardrobeImage}
+              alt="Hue & Pie architectural interior"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(43,34,48,0.95) 0%, rgba(43,34,48,0.82) 55%, rgba(43,34,48,0.35) 100%)",
+              }}
+            />
+            <div className="relative p-8 sm:p-16 flex flex-col justify-center max-w-lg" style={{ zIndex: 2, minHeight: "340px" }}>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C9A97A] block mb-4">
+                Start a Conversation
+              </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#FFFDE8] leading-tight mb-5">
-                Let's design your home together.
+                Let's design your space together.
               </h2>
-              <p className="text-base text-[#FFFDE8]/75 leading-relaxed mb-8">
-                Book a free consultation with one of our senior designers. No commitment needed  -  just a conversation about your space and what you want from it.
+              <p className="text-base text-[#FFFDE8]/80 leading-relaxed mb-8">
+                Request a consultation with our team to explore designs, materials, and a site visit tailored to your project.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <button
                   type="button"
                   onClick={() => setConsultationOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C9A97A] text-[#FFFDE8] font-semibold text-xs hover:bg-[#B8935F] transition-all cursor-pointer shadow-md"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#C9A97A] text-[#FFFDE8] font-semibold text-xs hover:bg-[#B8935F] transition-all cursor-pointer shadow-md"
                 >
-                  Book Free Consultation
+                  Request a Consultation
                   <ArrowUpRight size={16} />
                 </button>
                 <a
-                  href="tel:+918639191907"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#FFFDE8]/30 text-[#FFFDE8] font-semibold text-xs hover:bg-[#FFFDE8]/10 transition-all"
+                  href={HUE_PIE_CONTACT.telHref}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#FFFDE8]/30 text-[#FFFDE8] font-semibold text-xs hover:bg-[#FFFDE8]/10 transition-all"
                 >
                   <Phone size={15} />
-                  Call +91 86391 91907
+                  Call {HUE_PIE_CONTACT.phoneDisplay}
                 </a>
               </div>
             </div>
           </motion.div>
         </section>
-
       </main>
 
       <SiteFooter />
 
-      <ConsultationDialog open={consultationOpen} onOpenChange={setConsultationOpen} defaultService="" defaultStyle="" />
-
+      <ConsultationDialog
+        open={consultationOpen}
+        onOpenChange={setConsultationOpen}
+        defaultService=""
+        defaultStyle=""
+      />
     </div>
   );
 }

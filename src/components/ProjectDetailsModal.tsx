@@ -71,7 +71,7 @@ export function ProjectDetailsModal({
 
             <div className="space-y-3">
               <h4 className="text-xs font-semibold uppercase tracking-widest text-[#6B5F6B]">
-                Design Brief &amp; Concept
+                Design Brief &amp; Approach
               </h4>
               <p className="text-sm sm:text-base text-[#2B2230] leading-relaxed font-sans">
                 {project.designStory}
